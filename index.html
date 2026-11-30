@@ -66,6 +66,37 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .vinyl-chip .ic{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#c0533a 0 22%,#111 24% 100%);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .vinyl-chip.on .ic{animation:spin 1.8s linear infinite}
 .frame-chip{padding:6px 12px;background:#fff;color:#1D1D1B}
+.book-chip{padding:6px 12px 6px 9px;background:#fff;color:#1D1D1B}
+.book-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+/* guestbook */
+.gb{border:0;padding:0;border-radius:18px;width:min(580px,calc(100vw - 32px));max-height:min(88vh,860px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
+.gb::backdrop{background:rgba(20,20,18,.55)}
+.gb-in{display:grid;gap:18px;padding:24px}
+.gb-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gb-h h2{margin:0;font-weight:400;font-size:26px;line-height:1.15}
+.gb-h p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.gb-x{border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink);padding:2px 6px;border-radius:8px}
+.gb-list{list-style:none;margin:0;padding:0}
+.gb-e{padding:16px 0;border-top:1px solid var(--line)}
+.gb-e:first-child{border-top:0;padding-top:4px}
+.gb-st{color:#C49A3A;letter-spacing:2px;font-size:14px}
+.gb-m{margin:6px 0;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.gb-by{margin:0;font-size:13px;color:var(--muted)}
+.gb-empty{color:var(--muted);font-size:15px;padding:4px 0 8px}
+.gb-ph{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding:4px 0 8px;border:0}
+.gb-e.pend{background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.gb-act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn.sm{padding:6px 12px;font-size:13px}
+.gb-rm{border:0;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;padding:4px 0;text-decoration:underline}
+.gb-form{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
+.gb-form h3{margin:0;font-weight:400;font-size:20px}
+.gb-rate{display:flex;gap:2px;align-items:center}
+.gb-rate button{border:0;background:transparent;font-size:26px;color:#C49A3A;cursor:pointer;padding:0 2px;line-height:1}
+.gb-ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+.gb-ck input{margin-top:2px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.gb-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gb-link{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.gb-in{padding:18px}.gb-h h2{font-size:22px}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.vinyl-chip.on .ic{animation:none}}
 .hud{position:absolute;display:flex;gap:6px;align-items:center}
@@ -273,6 +304,38 @@ footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 .sheets figcaption b{font-weight:500}
 .sheets figcaption span{color:var(--muted);font-size:14px}
 .survey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#survey{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* project-page carousel: same look as the house one */
+.sheets .bcar2{grid-column:span 2;margin:0;min-width:0}
+.sheets .bcar2 .car-track figure{border:0;border-radius:18px;background:var(--scene);display:block;flex-direction:initial}
+.sheets .bcar2 .car-track figure>div{height:100%}
+@media (min-width:1001px){#survey{align-items:start}#survey>figure{height:360px}#survey>figure>button{flex:1;min-height:0}#survey>figure>button img{width:100%;height:100%;max-height:none;object-fit:contain}}
+.sheets .bcar2 .car-track img{width:auto;height:100%;max-height:none;max-width:none;object-fit:cover}
+@media (max-width:640px){.sheets .bcar2 .car-track img{max-width:calc(100vw - 48px)}}
+.sheets .bcar2 .car-nav{padding:0;display:grid;width:44px;height:44px;background:rgba(255,255,255,.92);cursor:pointer}
+.sheets .bcar2 .car-pp{padding:0;display:grid;width:28px;height:28px;background:transparent;cursor:pointer}
+.sheets .bcar2 .car-dots button{width:7px;height:7px;padding:0;display:block;background:#A8A8A8;cursor:pointer}
+.sheets .bcar2 .car-dots button[aria-current="true"]{background:#0095F6}
+.sheets .bcar2 .car-foot{margin-top:12px}
+@media (min-width:641px){.sheets .bcar2 .car-track figure{height:360px}.sheets .bcar2 .car-nav{top:158px}}
+@media (max-width:1000px){.sheets .bcar2{grid-column:1/-1}}
+@media (max-width:640px){.sheets .bcar2{grid-column:1/-1}.sheets .bcar2 .car-nav{top:130px;width:40px;height:40px}}
+.bcar{grid-column:span 2;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;min-width:0}
+.bcar-vp{position:relative;flex:1;min-height:340px;background:var(--scene)}
+.bcar-tr{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.bcar-tr::-webkit-scrollbar{display:none}
+.sheets .bcar-tr button{flex:0 0 100%;height:100%;padding:0;border:0;background:var(--scene);cursor:zoom-in;scroll-snap-align:start}
+.bcar-tr img{display:block;width:100%;height:100%;object-fit:contain}
+.sheets .bcar .car-nav{top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;display:grid;background:rgba(255,255,255,.92);cursor:pointer}
+.sheets .bcar .car-nav.prev{left:12px}.sheets .bcar .car-nav.next{right:12px}
+.sheets .bcar .car-dots button{width:7px;height:7px;padding:0;display:block;background:#A8A8A8;cursor:pointer}
+.sheets .bcar .car-dots button[aria-current="true"]{background:#0095F6}
+.bcar .car-dots{width:auto}
+.bcar figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+.bcar-t{display:grid;gap:2px;min-width:0}.bcar-t b{font-weight:500;font-size:15px}.bcar-t span{font-size:13px;color:var(--muted)}
+.bcar-f{display:flex;align-items:center;gap:12px;flex:none}
+@media (max-width:1000px){#survey{grid-template-columns:repeat(2,minmax(0,1fr))}.bcar-vp{min-height:0;aspect-ratio:4/3}}
+@media (max-width:640px){.bcar{grid-column:1/-1}.bcar-vp{aspect-ratio:4/5}#survey .bcar figcaption{flex-direction:row;align-items:center;padding:12px 14px}}
 .pfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:48px}
 .pfacts div{padding:18px 18px 0 0;min-width:0}
 .pfacts b{display:block;font-weight:300;font-size:30px;line-height:1.15}
@@ -356,9 +419,10 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
       <div class="hud tl"><span class="hint" id="hint">Drag to turn · scroll to zoom</span></div>
       <div class="hud bl"><button class="chip tour" id="tour" hidden></button><button class="chip" id="inside">See inside</button><button class="chip" id="back" hidden data-i18n="back">← Back</button></div>
       <button class="vinyl-chip frame-chip" id="framechip" hidden><span class="lab" data-i18n="seeProj">See the project</span> →</button>
+      <button class="vinyl-chip book-chip" id="bookchip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span class="lab" data-i18n="gbOpen">Guestbook</span></button>
       <button class="vinyl-chip" id="vinyl" hidden><span class="ic" aria-hidden="true"></span><span class="lab"></span></button>
       <div class="hud br">
-        <button class="chip" id="snd" aria-pressed="true"></button>
+        <button class="chip" id="snd" aria-pressed="false"></button>
         <button class="chip" id="t-day" aria-pressed="true" data-i18n="day">Day</button>
         <button class="chip" id="t-eve" aria-pressed="false" data-i18n="eve">Evening</button>
       </div>
@@ -481,7 +545,29 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
   </form>
 </div></section>
 
-<footer class="foot"><div class="wrap"><span>Pagliaroom © 2027</span><span class="fr"><span data-i18n="foot">A place designed to slow down, breathe, and experience the most authentic side of Sicily</span><a class="ig" href="https://www.instagram.com/pagliaroom/" target="_blank" rel="noopener" aria-label="Pagliaroom on Instagram" data-i18n-aria="igA"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg></a></span></div></footer>
+<dialog class="gb" id="gb" aria-labelledby="gb-t">
+  <div class="gb-in">
+    <div class="gb-h"><div><h2 id="gb-t" data-i18n="gbTitle">Guestbook</h2><p data-i18n="gbSub">Notes left by the people who stayed at Pagliaroom.</p></div><button class="gb-x" id="gb-x" type="button" aria-label="Close the guestbook" data-i18n-aria="gbClose">×</button></div>
+    <ul class="gb-list" id="gb-list"><li class="gb-empty" data-i18n="gbLoading">Opening the book…</li></ul>
+    <form class="gb-form" id="gb-form" novalidate>
+      <h3 data-i18n="gbLeave">Leave a message</h3>
+      <div class="row">
+        <label class="f" for="gb-name"><span data-i18n="gbName">Your name</span><input id="gb-name" autocomplete="name" maxlength="60" required></label>
+        <label class="f" for="gb-from"><span data-i18n="gbFrom">Where you’re from (optional)</span><input id="gb-from" autocomplete="address-level2" maxlength="60"></label>
+      </div>
+      <div class="row">
+        <label class="f" for="gb-stay"><span data-i18n="gbStay">When you stayed (optional)</span><input id="gb-stay" type="month"></label>
+        <div class="f"><span id="gb-rl" data-i18n="gbRate">Rating (optional)</span><div class="gb-rate" id="gb-rate" role="radiogroup" aria-labelledby="gb-rl"></div></div>
+      </div>
+      <label class="f" for="gb-msg"><span data-i18n="gbMsg">Your message</span><textarea id="gb-msg" maxlength="1200" required placeholder="What did you enjoy? Any tips for the next guests?" data-i18n-ph="gbMsgPh"></textarea></label>
+      <label class="gb-ck"><input type="checkbox" id="gb-ok"><span data-i18n="gbConsent">I agree that my name, where I’m from and my message are shown on this site.</span></label>
+      <p class="fieldErr" id="gb-err" hidden></p>
+      <div class="gb-foot"><button class="btn" type="submit" data-i18n="gbSend">Sign the book</button><span class="note" id="gb-note"></span></div>
+    </form>
+  </div>
+</dialog>
+
+<footer class="foot"><div class="wrap"><span>Pagliaroom © 2027 · <button class="gb-link" type="button" id="gb-foot" data-i18n="gbOpen">Guestbook</button></span><span class="fr"><span data-i18n="foot">A place designed to slow down, breathe, and experience the most authentic side of Sicily</span><a class="ig" href="https://www.instagram.com/pagliaroom/" target="_blank" rel="noopener" aria-label="Pagliaroom on Instagram" data-i18n-aria="igA"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg></a></span></div></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
   <div class="bar"><span id="lb-c"></span><button id="lb-x" data-i18n="close">Close</button></div>
@@ -519,7 +605,7 @@ const AREAS=[
 ];
 const DRAW={"A01": {"src": "assets/drawings/A01.svg", "w": 1026, "h": 996}, "A02": {"src": "assets/drawings/A02.svg", "w": 1026, "h": 996}, "A03": {"src": "assets/drawings/A03.svg", "w": 1260, "h": 924}, "A04": {"src": "assets/drawings/A04.svg", "w": 1128, "h": 876}, "A05": {"src": "assets/drawings/A05.svg", "w": 1110, "h": 840}, "S1": {"src": "assets/drawings/S1.png", "w": 748, "h": 902}, "S2": {"src": "assets/drawings/S2.png", "w": 776, "h": 774}, "S3": {"src": "assets/drawings/S3.png", "w": 752, "h": 750}};
 const SHEETS=[["A01","A-01","Ground floor plan","","Pianta piano terra"],["A02","A-02","Loft plan","","Pianta soppalco"],["A03","A-03","Street elevation","wide","Prospetto su strada"],["A04","A-04","Section A-A","","Sezione A-A"],["A05","A-05","Section B-B","","Sezione B-B"]];
-const SURVEY=[["S1","Existing ground floor","storeroom, 26.26 m²","Piano terra esistente","magazzino, 26,26 m²"],["S2","Existing street elevation","","Prospetto esistente",""],["S3","Planned ground floor","living-kitchen and bathroom","Piano terra di progetto","soggiorno-cucina e bagno"]];
+const SURVEY=[["S2","Existing street elevation","","Prospetto esistente",""],["S1","Existing ground floor","storeroom, 26.26 m²","Piano terra esistente","magazzino, 26,26 m²"]];const SURVEY_OLD=[["S3","Planned ground floor","living-kitchen and bathroom","Piano terra di progetto","soggiorno-cucina e bagno"]];
 const STREET={p:[2.2,2.8,11.6],t:[2.4,2.05,4.6],roof:true,front:true,nb:true,cut:100};
 const OVERVIEW={p:[1.6,8.4,12.2],t:[2.56,1.0,2.6],roof:false,front:false,nb:true,cut:100};
 
@@ -533,7 +619,7 @@ const IT={navHouse:"La casa",navProject:"Il progetto",navYours:"La tua Pagliaroo
  leadP:"Pensata come un open space accogliente e funzionale, la casa unisce semplicità rustica e tutti i comfort necessari. Una cucina completamente attrezzata per preparare piatti con ingredienti locali, un piccolo angolo living e un bagno privato con doccia walk-in. Il soppalco ospita un accogliente letto matrimoniale, mentre un piccolo spazio esterno invita a rallentare, godersi la luce naturale e l’atmosfera tranquilla del borgo.",l1:"Cucina completamente attrezzata per preparare piatti semplici con ingredienti locali",l2:"Piccolo angolo living con sedute e dettagli dal design essenziale",l3:"Bagno privato con finiture curate e doccia walk-in",l4:"Sul soppalco, un’accogliente zona notte con letto matrimoniale",l5:"Piccolo spazio esterno per rilassarsi e godersi il borgo e la luce naturale",amH:"Servizi",a1:"Wi-Fi",a2:"Cucina completamente attrezzata (piano cottura, frigorifero, forno, utensili)",a3:"Biancheria da letto e asciugamani",a8:"Bagnoschiuma e asciugacapelli",a4:"Aria condizionata/riscaldamento",a5:"Luce naturale dal lucernario e dalla tradizionale porta a due ante orizzontali",a6:"Parcheggio gratuito in strada",a7:"Prodotti locali di benvenuto (su richiesta)",igA:"Pagliaroom su Instagram",seeProj:"Vedi il progetto",
  f1:"ospiti, un letto matrimoniale",f2:"piano terra, più un soppalco",f3:"bagno con doccia",f4b:"Cucina",f4:"lavello, piano cottura e isola-tavolo",
  reqH:"Richiedi le tue date",reqP:"L'host conferma disponibilità e prezzo prima di qualsiasi prenotazione.",
- checkin:"Arrivo",soundOn:"Audio attivo",carA:"Foto di Pagliaroom",prevPh:"Foto precedente",nextPh:"Foto successiva",pausePh:"Metti in pausa",playPh:"Avvia la presentazione",entrance:"Ingresso",skylight:"Lucernario",roof:"Sul tetto",ySubj:"La tua Pagliaroom: una piccola casa in Sicilia",
+ checkin:"Arrivo",soundOn:"Audio attivo",carA:"Foto di Pagliaroom",gbOpen:"Libro degli ospiti",gbTitle:"Libro degli ospiti",gbSub:"I messaggi lasciati da chi ha soggiornato a Pagliaroom.",gbEmpty:"Ancora nessun messaggio. Hai soggiornato da noi? Scrivi tu la prima pagina.",gbLoading:"Apro il libro…",gbLeave:"Lascia un messaggio",gbName:"Il tuo nome",gbFrom:"Da dove vieni (facoltativo)",gbStay:"Quando hai soggiornato (facoltativo)",gbRate:"Valutazione (facoltativa)",gbMsg:"Il tuo messaggio",gbMsgPh:"Cosa ti è piaciuto? Qualche consiglio per i prossimi ospiti?",gbConsent:"Accetto che il mio nome, la mia provenienza e il mio messaggio siano pubblicati su questo sito.",gbSend:"Firma il libro",gbErr:"Inserisci il tuo nome e un messaggio, e spunta la casella.",gbModNote:"Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbMailNote:"L’invio apre la tua app di posta con il messaggio indirizzato a noi. Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbAdminNote:"Gestisci tu questo libro: ciò che aggiungi qui viene pubblicato subito.",gbThanks:"Grazie! Il tuo messaggio apparirà dopo che l’avremo letto.",gbThanksMail:"Grazie! Se la tua app di posta non si è aperta, scrivi a {c}.",gbPublished:"Pubblicato nel libro.",gbPending:"In attesa della tua approvazione ({n})",gbApprove:"Pubblica",gbDelete:"Elimina",gbRemove:"Togli dal libro",gbDelQ:"Eliminare definitivamente questo messaggio?",gbFail:"Spiacenti, non è stato salvato. Riprova o scrivi a {c}.",gbStarA:"{n} su 5",gbSubj:"Messaggio per il libro degli ospiti da {n}",gbClose:"Chiudi il libro degli ospiti",gbStay2:"Soggiorno",gbRating:"Valutazione",prevPh:"Foto precedente",nextPh:"Foto successiva",pausePh:"Metti in pausa",playPh:"Avvia la presentazione",entrance:"Ingresso",skylight:"Lucernario",roof:"Sul tetto",ySubj:"La tua Pagliaroom: una piccola casa in Sicilia",
  cr1:"Progetto e ristrutturazione con la guida e il supporto dello",cr2:"Ideazione della cucina della interior designer",
  yH:"La tua Pagliaroom",yP:"Sogni una piccola casa tutta tua in Sicilia? Ci siamo passati: trovare un vecchio edificio in pietra, farlo rilevare, progettare e ristrutturare. Possiamo guidarti in ogni passo, oppure gestire il progetto per te.",
  o1h:"Guida",o1p:"Per chi vuole fare da sé, con qualcuno al proprio fianco. Condividiamo ciò che abbiamo imparato: da dove iniziare, quali domande fare, a chi rivolgersi e a cosa fare attenzione lungo il percorso.",
@@ -558,7 +644,7 @@ const IT={navHouse:"La casa",navProject:"Il progetto",navYours:"La tua Pagliaroo
  tour:"Tour",stopTour:"Ferma il tour",playTour:"Rivedi il tour",outside:"Esterno",inside:"Interno",err3d:"Il modello 3D non si avvia in questo browser. Usa i pulsanti delle stanze qui sotto per vedere le foto."};
 const EN={hint:"Drag to turn · scroll to zoom",seeInside:"See inside",streetView:"← Street view",photoN:"Open photo {i} of {n}",photo:"photo",openFull:"Open {t} full screen",
  show:"Show {n}",inArea:"in this area",east:"east",fromP:"from Pagliaroom",pick:"Tap a place on the map, or pick one:",allPlaces:"← All places",gmaps:"Photos and directions on Google Maps ↗",
- night:"night",nights:"nights",soundOn:"Sound on",carA:"Photos of Pagliaroom",prevPh:"Previous photo",nextPh:"Next photo",pausePh:"Pause slideshow",playPh:"Play slideshow",entrance:"Entrance",skylight:"Skylight",roof:"On the roof",ySubj:"Your Pagliaroom: a little house in Sicily",startTour:"Take the tour",igA:"Pagliaroom on Instagram",seeProj:"See the project",sendMail:"Send by email",mailAlt:"If your email app doesn’t open, copy the request and send it to {c}.",nextPhoto:"Photo {i} of {n}. Show the next photo",soundOff:"Sound off",playRec:"Play the record",stopRec:"Stop the record",addDate:"Add date",prevM:"Previous month",nextM:"Next month",selDates:"Select your dates",priceConf:"Price on confirmation",perNight:"/ night",
+ night:"night",nights:"nights",soundOn:"Sound on",carA:"Photos of Pagliaroom",gbOpen:"Guestbook",gbTitle:"Guestbook",gbSub:"Notes left by the people who stayed at Pagliaroom.",gbEmpty:"No messages yet. Stayed with us? Be the first to write in the book.",gbLoading:"Opening the book…",gbLeave:"Leave a message",gbName:"Your name",gbFrom:"Where you’re from (optional)",gbStay:"When you stayed (optional)",gbRate:"Rating (optional)",gbMsg:"Your message",gbMsgPh:"What did you enjoy? Any tips for the next guests?",gbConsent:"I agree that my name, where I’m from and my message are shown on this site.",gbSend:"Sign the book",gbErr:"Please add your name and a message, and tick the box.",gbModNote:"We read every message before it appears in the book.",gbMailNote:"Sending opens your email app with the message addressed to us. We read every message before it appears in the book.",gbAdminNote:"You manage this book: what you add here is published straight away.",gbThanks:"Thank you! Your message will appear once we’ve read it.",gbThanksMail:"Thank you! If your email app didn’t open, write to {c}.",gbPublished:"Published in the book.",gbPending:"Waiting for your approval ({n})",gbApprove:"Publish",gbDelete:"Delete",gbRemove:"Remove from the book",gbDelQ:"Delete this message for good?",gbFail:"Sorry, that didn’t save. Try again, or write to {c}.",gbStarA:"{n} out of 5",gbSubj:"Guestbook message from {n}",gbClose:"Close the guestbook",gbStay2:"Stayed",gbRating:"Rating",prevPh:"Previous photo",nextPh:"Next photo",pausePh:"Pause slideshow",playPh:"Play slideshow",entrance:"Entrance",skylight:"Skylight",roof:"On the roof",ySubj:"Your Pagliaroom: a little house in Sicily",startTour:"Take the tour",igA:"Pagliaroom on Instagram",seeProj:"See the project",sendMail:"Send by email",mailAlt:"If your email app doesn’t open, copy the request and send it to {c}.",nextPhoto:"Photo {i} of {n}. Show the next photo",soundOff:"Sound off",playRec:"Play the record",stopRec:"Stop the record",addDate:"Add date",prevM:"Previous month",nextM:"Next month",selDates:"Select your dates",priceConf:"Price on confirmation",perNight:"/ night",
  e1:"Choose a check-in and a check-out date.",e2:"Check-out must be after check-in.",e3:"Add your name.",e4:"Add an email or phone number so the host can reply.",
  rq:"Booking request",rqDates:"Dates",to:"to",rqGuests:"Guests",rqName:"Name",rqContact:"Contact",rqMsg:"Message",
  ready:"Your request is ready. Copy it and send it to the host. Nothing is booked until the host confirms.",readyTo:"Your request is ready. Send it by email to {c}. Nothing is booked until the host confirms.",
@@ -616,9 +702,41 @@ function sheetCard(box,key,title,sub,cls,list,label){const f=document.createElem
   const b=document.createElement("button");b.setAttribute("aria-label",tt("openFull",{t:title}));const im=document.createElement("img");im.src=(DRAW[key]||IMG[key]).src;im.alt=title;im.loading="lazy";b.appendChild(im);
   b.onclick=()=>openLB(list,list.indexOf(key),label,true);f.appendChild(b);
   const c=document.createElement("figcaption");const t=document.createElement("b");t.textContent=title;const s=document.createElement("span");s.textContent=sub;c.append(t,s);f.appendChild(c);box.appendChild(f);}
-const BEFORE=[["before1","Pagliaroom before the renovation","the street front","Pagliaroom prima della ristrutturazione","il fronte su strada"]];
+Object.assign(IMG,{"before2": {"src": "assets/photos/before2.jpg", "w": 768, "h": 1024}, "before3": {"src": "assets/photos/before3.jpg", "w": 455, "h": 984}, "before4": {"src": "assets/photos/before4.jpg", "w": 768, "h": 1024}, "before5": {"src": "assets/photos/before5.jpg", "w": 768, "h": 1024}});
+const BEFORE=[["before1","Pagliaroom before the renovation","the street front","Pagliaroom prima della ristrutturazione","il fronte su strada"],["before2","The old front door","with the house number","La vecchia porta d’ingresso","con il numero civico"],["before3","The original house number","painted on the stone","Il numero civico originale","dipinto sulla pietra"],["before4","Inside, by the door","the old timber roof","Dentro, vicino alla porta","il vecchio tetto in legno"],["before5","The storeroom walls","stone under the old roof","I muri del magazzino","la pietra sotto il vecchio tetto"]];
+function beforeCar(box,it){if(window.__bcar){clearInterval(window.__bcar.t);if(window.__bcar.io)window.__bcar.io.disconnect();}
+  const n=BEFORE.length,list=BEFORE.map(x=>x[0]),wrap=document.createElement("div");wrap.className="carousel bcar2";wrap.setAttribute("role","region");wrap.setAttribute("aria-roledescription","carousel");wrap.setAttribute("aria-label",tt("survH"));
+  const tr=document.createElement("div");tr.className="car-track";tr.tabIndex=0;
+  const pv=document.createElement("button"),nx=document.createElement("button");pv.className="car-nav prev";nx.className="car-nav next";pv.type=nx.type="button";pv.textContent="‹";nx.textContent="›";pv.setAttribute("aria-label",tt("prevPh"));nx.setAttribute("aria-label",tt("nextPh"));
+  const foot=document.createElement("div");foot.className="car-foot";const dw=document.createElement("div");dw.className="car-dots";const dots=document.createElement("div");dots.className="car-strip";dw.appendChild(dots);
+  const rr=document.createElement("div");rr.className="car-r";const cnt=document.createElement("span");cnt.className="car-cnt";const pp=document.createElement("button");pp.className="car-pp";pp.type="button";rr.append(cnt,pp);foot.append(dw,rr);
+  BEFORE.forEach(([k,t,sub,ti,subi],i)=>{const f=document.createElement("figure"),b=document.createElement("div"),im=document.createElement("img");
+    im.src=IMG[k].src;im.alt=(it?ti:t)+(sub?", "+(it?subi:sub):"");im.loading=i<2?"eager":"lazy";b.appendChild(im);f.appendChild(b);tr.appendChild(f);
+    const d=document.createElement("button");d.type="button";d.onclick=()=>go(i);dots.appendChild(d);});
+  wrap.append(tr,pv,nx,foot);box.appendChild(wrap);
+  const figs=[...tr.children];
+  function idx(){const x=tr.scrollLeft;let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft-tr.offsetLeft-x);if(d<bd){bd=d;best=i;}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)best=Math.max(best,n-1);return best;}
+  function go(i){i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:figs[i].offsetLeft-tr.offsetLeft,behavior:still?"auto":"smooth"});}
+  function upd(){const i=idx();cnt.textContent=`${i+1} / ${n}`;const W=5,w=Math.max(0,Math.min(n-W,i-2));dots.style.transform=`translateX(${-w*12}px)`;
+    [...dots.children].forEach((d,k)=>{d.setAttribute("aria-current",k===i);d.setAttribute("aria-label",tt("photoN",{i:k+1,n}));const q=k-w,L=w>0,Rr=w+W<n;let sc=1;if(q<0||q>=W)sc=0;else if(L&&q===0||Rr&&q===W-1)sc=.45;else if(L&&q===1||Rr&&q===W-2)sc=.72;if(k===i)sc=1;d.style.transform=`scale(${sc})`;});
+    pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;}
+  pv.onclick=()=>go(idx()-1);nx.onclick=()=>go(idx()+1);
+  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx()+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(idx()-1);}});
+  let tm;tr.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(upd,60);},{passive:true});addEventListener("resize",upd);tr.querySelectorAll("img").forEach(im=>im.addEventListener("load",upd));
+  const PLAY='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z"/></svg>',PAUSE='<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>';
+  const st=window.__bcar={on:window.__bcar?window.__bcar.on:!matchMedia("(prefers-reduced-motion: reduce)").matches,hold:0,vis:false,t:null,io:null};
+  const ppUI=()=>{pp.innerHTML=st.on?PAUSE:PLAY;pp.setAttribute("aria-label",tt(st.on?"pausePh":"playPh"));};
+  const tick=()=>{if(!st.on||st.hold||!st.vis||document.hidden)return;const i=idx();(i>=n-1||tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)?go(0):go(i+1);};
+  const arm=()=>{clearInterval(st.t);st.t=setInterval(tick,4500);};
+  pp.onclick=()=>{st.on=!st.on;ppUI();arm();};
+  wrap.addEventListener("mouseenter",()=>st.hold|=1);wrap.addEventListener("mouseleave",()=>{st.hold&=~1;arm();});
+  wrap.addEventListener("focusin",()=>st.hold|=2);wrap.addEventListener("focusout",()=>{st.hold&=~2;arm();});
+  let tu;const hd=()=>{st.hold|=4;clearTimeout(tu);},rel=()=>{clearTimeout(tu);tu=setTimeout(()=>{st.hold&=~4;arm();},6000);};
+  tr.addEventListener("pointerdown",hd);tr.addEventListener("touchstart",hd,{passive:true});tr.addEventListener("pointerup",rel);tr.addEventListener("touchend",rel);
+  if("IntersectionObserver"in window){st.io=new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;},{threshold:.3});st.io.observe(wrap);}else st.vis=true;
+  ppUI();arm();upd();}
 function buildSheets(){$("sheets").textContent="";$("survey").textContent="";const it=LANG==="it";
-  BEFORE.forEach(([k,t,sub,ti,subi])=>sheetCard($("survey"),k,it?ti:t,it?subi:sub,"photo",BEFORE.map(x=>x[0]),tt("survH")));
+  beforeCar($("survey"),it);
   SHEETS.forEach(([k,no,t,cls,ti])=>sheetCard($("sheets"),k,`${no}  ${it?ti:t}`,"1:50",cls,SHEETS.map(x=>x[0]),tt("drawings")));
   SURVEY.forEach(([k,t,sub,ti,subi])=>sheetCard($("survey"),k,it?ti:t,it?subi:sub,"",SURVEY.map(x=>x[0]),tt("survey")));}
 buildSheets();
@@ -729,6 +847,65 @@ const GAL=[{"src": "assets/photos/gallery-01.jpg", "en": "The stone facade with 
   if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.3}).observe(car);
   ppUI();arm();
   window.carLang=()=>{ppUI();figs.forEach((f,i)=>{f.firstChild.alt=LANG==="it"?GAL[i].it:GAL[i].en;});upd();};carLang();})();
+/* ---- guestbook: approved messages are public; new ones wait for the host ----
+   On claude.ai: reviews live in the page's shared store ("reviews", host writes),
+   members' messages wait in "submissions/<their id>", and everyone else sends by email.
+   Elsewhere (GitHub Pages): reviews come from assets/reviews.json and new ones go by email. */
+(function(){
+  const dlg=$("gb"),list=$("gb-list"),form=$("gb-form"),rateBox=$("gb-rate");
+  let REV=[],PEND=[],db=null,user=null,admin=false,uid=null,canWrite=false,ready=false,inited=false,rating=0,busy=false;
+  const S=(v,n)=>typeof v==="string"?v.trim().slice(0,n):"";
+  const clean=r=>{r=r&&typeof r==="object"?r:{};const k=Number(r.rating);return {name:S(r.name,60),from:S(r.from,60),stay:/^\d{4}-\d{2}$/.test(r.stay||"")?r.stay:"",rating:k>=1&&k<=5?Math.round(k):0,message:S(r.message,1200),at:S(r.at,40),k:S(r.k,40)};};
+  const month=v=>{if(!v)return "";const [y,m]=v.split("-");return new Date(+y,+m-1,1).toLocaleDateString(LANG==="it"?"it-IT":"en-GB",{month:"long",year:"numeric"});};
+  function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+  function entry(r,opts){const li=el("li","gb-e"+(opts&&opts.pend?" pend":""));
+    if(r.rating){const st=el("span","gb-st","★".repeat(r.rating)+"☆".repeat(5-r.rating));st.setAttribute("role","img");st.setAttribute("aria-label",tt("gbStarA",{n:r.rating}));li.appendChild(st);}
+    li.appendChild(el("p","gb-m",r.message));li.appendChild(el("p","gb-by",[r.name,r.from,month(r.stay)].filter(Boolean).join(" · ")));
+    if(opts&&opts.pend){const a=el("div","gb-act"),ok=el("button","btn sm",tt("gbApprove")),no=el("button","btn ghost sm",tt("gbDelete"));ok.type=no.type="button";
+      ok.onclick=()=>approve(opts.pend);no.onclick=()=>{if(confirm(tt("gbDelQ")))dropPending(opts.pend);};a.append(ok,no);li.appendChild(a);}
+    else if(admin&&opts&&opts.id){const rm=el("button","gb-rm",tt("gbRemove"));rm.type="button";rm.onclick=()=>{if(confirm(tt("gbDelQ")))db.doc("reviews/"+opts.id).delete().catch(()=>{});};li.appendChild(rm);}
+    return li;}
+  function render(){if(!ready)return;list.replaceChildren();
+    if(admin&&PEND.length){list.appendChild(el("li","gb-ph",tt("gbPending",{n:PEND.length})));PEND.forEach(p=>list.appendChild(entry(p.e,{pend:p})));}
+    if(!REV.length)list.appendChild(el("li","gb-empty",tt("gbEmpty")));else REV.forEach(r=>list.appendChild(entry(r,{id:r.id})));}
+  function rateUI(){rateBox.replaceChildren();for(let i=1;i<=5;i++){const b=el("button",null,i<=rating?"★":"☆");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",i===rating);b.setAttribute("aria-label",tt("gbStarA",{n:i}));
+    b.onclick=()=>{rating=rating===i?0:i;rateUI();rateBox.children[Math.max(0,rating-1)].focus();};rateBox.appendChild(b);}}
+  function modeNote(){$("gb-note").textContent=admin?tt("gbAdminNote"):canWrite?tt("gbModNote"):tt("gbMailNote");}
+  async function init(){if(inited)return;inited=true;
+    try{if(window.claude&&typeof claude.use==="function")[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);}catch(e){db=null;}
+    if(db){
+      if(user){try{admin=await user.canEdit();}catch(e){}try{uid=await user.id();}catch(e){}let c=null;try{c=await user.can("data.write");}catch(e){}canWrite=!!uid&&c!==false;}
+      modeNote();
+      const t=setTimeout(()=>{ready=true;render();},10000);
+      db.collection("reviews").orderBy("at","desc").limit(500).onSnapshot(q=>{clearTimeout(t);ready=true;REV=q.docs.map(d=>Object.assign(clean(d.data()),{id:d.id})).filter(r=>r.message&&r.name);render();},()=>{clearTimeout(t);ready=true;render();});
+      if(admin)db.collection("submissions").onSnapshot(q=>{PEND=[];q.docs.forEach(d=>{const es=(d.data()||{}).entries;if(Array.isArray(es))es.forEach(x=>{const e=clean(x);if(e.message&&e.k)PEND.push({doc:d.id,k:e.k,e});});});render();},()=>{});
+    }else{modeNote();try{const r=await fetch("assets/reviews.json",{cache:"no-store"});if(r.ok){const j=await r.json();if(Array.isArray(j))REV=j.map(clean).filter(r=>r.message&&r.name).sort((a,b)=>b.at.localeCompare(a.at));}}catch(e){}
+      ready=true;render();}}
+  async function approve(p){if(busy)return;busy=true;try{const e=Object.assign({},p.e);delete e.k;await db.collection("reviews").add(e);await removeFrom(p);}catch(e){alert(tt("gbFail",{c:HOST.contact}));}busy=false;}
+  async function dropPending(p){if(busy)return;busy=true;try{await removeFrom(p);}catch(e){}busy=false;}
+  async function removeFrom(p){const ref=db.doc("submissions/"+p.doc),snap=await ref.get();const es=((snap.data()||{}).entries||[]).filter(x=>x&&x.k!==p.k);es.length?await ref.set({entries:es}):await ref.delete();}
+  function viaMail(e){const lines=[`${tt("gbName")}: ${e.name}`];if(e.from)lines.push(`${tt("gbFrom")}: ${e.from}`);if(e.stay)lines.push(`${tt("gbStay2")}: ${month(e.stay)}`);if(e.rating)lines.push(`${tt("gbRating")}: ${e.rating}/5`);
+    lines.push("",e.message);location.href=`mailto:${HOST.contact}?subject=${encodeURIComponent(tt("gbSubj",{n:e.name}))}&body=${encodeURIComponent(lines.join("\n"))}`;$("gb-note").textContent=tt("gbThanksMail",{c:HOST.contact});}
+  form.addEventListener("submit",async ev=>{ev.preventDefault();if(busy)return;const err=$("gb-err");err.hidden=true;
+    const e=clean({name:$("gb-name").value,from:$("gb-from").value,stay:$("gb-stay").value,rating,message:$("gb-msg").value,at:new Date().toISOString(),k:Date.now().toString(36)+Math.random().toString(36).slice(2,7)});
+    if(!e.name||!e.message||!$("gb-ok").checked){err.textContent=tt("gbErr");err.hidden=false;return;}
+    const reset=()=>{form.reset();rating=0;rateUI();};
+    if(!db){viaMail(e);reset();return;}
+    busy=true;try{
+      if(admin){const x=Object.assign({},e);delete x.k;await db.collection("reviews").add(x);$("gb-note").textContent=tt("gbPublished");}
+      else if(canWrite){const ref=db.doc("submissions/"+uid),snap=await ref.get();const es=Array.isArray((snap.data()||{}).entries)?snap.data().entries.slice(-19):[];es.push(e);await ref.set({entries:es});$("gb-note").textContent=tt("gbThanks");}
+      else viaMail(e);
+      reset();
+    }catch(x){if(!admin){viaMail(e);reset();}else{err.textContent=tt("gbFail",{c:HOST.contact});err.hidden=false;}}
+    busy=false;});
+  let gbF=null;window.openGB=()=>{gbF=document.activeElement;if(!dlg.open)dlg.showModal();init();};
+  $("gb-x").onclick=()=>dlg.close();$("gb-foot").onclick=()=>openGB();
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+  dlg.addEventListener("close",()=>{if(gbF&&gbF.focus)try{gbF.focus();}catch(e){}});
+  window.gbLang=()=>{rateUI();if(inited)modeNote();render();};
+  rateUI();
+  if(location.hash==="#guestbook")setTimeout(openGB,300);
+})();
 /* ---- Your Pagliaroom: enquiry by email ---- */
 $("yreq").addEventListener("submit",e=>{e.preventDefault();const n=$("yname").value.trim(),c=$("ycontact").value.trim(),err=$("yerr");err.hidden=true;
   if(!n||!c){err.textContent=!n?tt("e3"):tt("e4");err.hidden=false;return;}
@@ -1114,8 +1291,15 @@ function initModel(){
    const ph=new THREE.Mesh(new THREE.PlaneGeometry(0.27,0.36),std({map:tex,roughness:.7}));ph.position.set(0,0.01,0.0355);frame.add(ph);}
   const goProject=()=>{if(tour.on)endTour(false,true);location.hash="project";};
   $("framechip").onclick=e=>{e.stopPropagation();goProject();};
+  /* guestbook standing face-out on the niche shelf above the record player */
+  const book=new THREE.Group();book.position.set(1.70,1.19,-0.235);book.rotation.x=-0.16;house.add(book);
+  {const cov=std({color:0x3d5a48,roughness:.75}),pg=std({color:0xf1ead8,roughness:.95}),gold=std({color:0xc49a3a,roughness:.4,metalness:.5});
+   box(-0.104,0,0,0.11,0.30,0.007,cov,book);box(-0.100,0.006,0.007,0.106,0.294,0.038,pg,book);box(-0.104,0,0.038,0.11,0.30,0.045,cov,book);
+   box(-0.112,0,-0.001,-0.104,0.30,0.046,cov,book);box(-0.05,0.18,0.0452,0.05,0.215,0.0472,gold,book);box(-0.035,0.155,0.0452,0.035,0.162,0.0468,gold,book);}
+  const goBook=()=>{if(window.openGB)openGB();};
+  $("bookchip").onclick=e=>{e.stopPropagation();goBook();};
   /* ---- sound: birdsong while the birds fly past, and the record ---- */
-  const au={c:null,m:null,on:true,nb:0,nc:[0,0],pending:false,buf:null,buf2:null,src:null,src2:null,playing:false,started:0,run:0};
+  const au={c:null,m:null,on:false,nb:0,nc:[0,0],pending:false,buf:null,buf2:null,src:null,src2:null,playing:false,started:0,run:0};
   function ensureAudio(){if(au.c)return au.c;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
     au.c=new AC();au.m=au.c.createGain();au.m.gain.value=au.on?1:0;au.m.connect(au.c.destination);return au.c;}
   try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
@@ -1150,8 +1334,8 @@ function initModel(){
   const SONG_URL="assets/audio/pagliaroom-clip.mp3",GROOVE_URL="assets/audio/paglia-groove.mp3";
   const decode=(c,url)=>fetch(url).then(r=>{if(!r.ok)throw new Error(url+" "+r.status);return r.arrayBuffer();}).then(buf=>new Promise((res,rej)=>c.decodeAudioData(buf,res,rej)));
   async function playRecord(){const c=ensureAudio();if(!c)return;if(c.state==="suspended")await c.resume();
-    const run=++au.run;au.playing=true;audioUI();
-    if(!au.on){au.on=true;au.m.gain.value=1;}
+    const run=++au.run;au.playing=true;
+    if(!au.on){au.on=true;au.m.gain.value=1;}audioUI();
     if(!au.buf)au.buf=await decode(c,SONG_URL);if(run!==au.run)return;
     const grooveP=au.buf2?Promise.resolve(au.buf2):decode(c,GROOVE_URL).then(b=>au.buf2=b);
     const t0=c.currentTime+0.35,src=c.createBufferSource();src.buffer=au.buf;src.connect(au.m);src.start(t0);au.src=src;
@@ -1171,9 +1355,9 @@ function initModel(){
   renderer.domElement.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};});
   renderer.domElement.addEventListener("pointerup",e=>{if(!down)return;const d=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;if(d>6||dt>500)return;
     const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-    if(ray.intersectObject(vinyl,true)[0])toggleRecord();else if(ray.intersectObject(frame,true)[0])goProject();});
+    if(ray.intersectObject(vinyl,true)[0])toggleRecord();else if(ray.intersectObject(book,true)[0])goBook();else if(ray.intersectObject(frame,true)[0])goProject();});
   renderer.domElement.addEventListener("pointermove",e=>{if(down)return;const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-    renderer.domElement.style.cursor=(ray.intersectObject(vinyl,true).length||ray.intersectObject(frame,true).length)?"pointer":"";});
+    renderer.domElement.style.cursor=(ray.intersectObject(vinyl,true).length||ray.intersectObject(book,true).length||ray.intersectObject(frame,true).length)?"pointer":"";});
   anim.push(t=>{if(au.playing){platter.rotation.y-=0.058;arm.rotation.y+=(0.02-arm.rotation.y)*.08;}else arm.rotation.y+=(0.35-arm.rotation.y)*.08;});
   /* pins */
   const pinBox=$("pins");
@@ -1219,6 +1403,9 @@ function initModel(){
     {const vc=$("vinyl");tmp.set(1.42,0.78,-0.12).project(camera);const dist=camera.position.distanceTo(vinyl.getWorldPosition(new THREE.Vector3()));
       const vis=tmp.z<1&&Math.abs(tmp.x)<0.95&&Math.abs(tmp.y)<0.95&&dist<6.5&&clip.constant>0.7;vc.hidden=!vis;
       if(vis)vc.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-130%)`;}
+    {const bc=$("bookchip");tmp.set(1.70,1.52,-0.24).project(camera);const dist=camera.position.distanceTo(book.getWorldPosition(new THREE.Vector3()));
+      const vis=tmp.z<1&&Math.abs(tmp.x)<0.95&&Math.abs(tmp.y)<0.95&&dist<6.5&&clip.constant>0.7;bc.hidden=!vis;
+      if(vis)bc.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-115%)`;}
     pins.forEach(p=>{if(p.b.hidden)return;tmp.copy(p.v).project(camera);const vis=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;
       p.b.style.opacity=vis?1:0;p.b.style.pointerEvents=vis?"auto":"none";p.b.style.transform=`translate(${((tmp.x+1)/2*w-9).toFixed(1)}px,${((1-tmp.y)/2*h-9).toFixed(1)}px)`;});})();
   function tourRecord(){if(!au.on||au.playing)return;const c=ensureAudio();if(!c)return;
@@ -1267,7 +1454,7 @@ function applyLang(l){LANG=l;try{localStorage.setItem("pagliaroom-lang",l);}catc
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=tt(e.dataset.i18nPh);});
   document.querySelectorAll("[data-i18n-aria]").forEach(e=>{e.setAttribute("aria-label",tt(e.dataset.i18nAria));});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  buildRooms();buildSheets();drawMap();showPoi(poiId);upd();if(window.carLang)carLang();
+  buildRooms();buildSheets();drawMap();showPoi(poiId);upd();if(window.carLang)carLang();if(window.gbLang)gbLang();
   if(cur)openArea(cur.id,true);else if(tour.on)tourCaption();else{$("hint").textContent=tt("hint");setBase(base);}
   if(model&&model.relabel)model.relabel();tourChip();
   if(!$("done").hidden)$("req").requestSubmit();}

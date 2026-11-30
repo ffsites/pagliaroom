@@ -71,3 +71,19 @@ const HOST={pricePerNight:null,currency:"€",contact:"info@pagliaroom.com",loca
 - **Place descriptions**: written from the FAI "Luoghi del Cuore" pages and the Comune's information.
 
 No licence file is included, so by default all rights are reserved. Add a `LICENSE` file if you want others to reuse the code.
+
+## Guestbook
+
+The book on the niche shelf (and the "Guestbook" link in the footer) opens the guestbook.
+
+- Published messages are read from `assets/reviews.json`. It starts empty. To publish a message a guest sent you, add an entry like this:
+
+```json
+[
+  {"name": "Anna", "from": "Milan", "stay": "2027-06", "rating": 5, "message": "Thank you for a wonderful week.", "at": "2027-06-20"}
+]
+```
+
+  `from`, `stay` (YYYY-MM) and `rating` (1-5) are optional. The newest `at` date shows first.
+- A static site can't store data, so "Sign the book" opens the guest's email app with the message addressed to `HOST.contact` (info@pagliaroom.com). You read it and add it to the file.
+- If you later want guests to post without email, connect a form service or a small database (for example Formspree, Netlify Forms or Supabase), and keep an approval step so spam and abuse never go live.
