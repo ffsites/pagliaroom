@@ -137,6 +137,29 @@ section.block{padding-block:72px 0}
 .amh{font-weight:400;font-size:22px;margin:0 0 16px;padding-top:28px;border-top:1px solid var(--line)}
 /* photo carousel */
 .carousel{position:relative;margin:0 0 56px}
+/* stories gallery (replaces the 3D window at the top) */
+.sto{position:relative;width:100%;aspect-ratio:16/9;max-height:min(80vh,760px);border-radius:18px;overflow:hidden;background:#111;user-select:none;-webkit-user-select:none;cursor:pointer;outline-offset:3px}
+.sto-s{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.sto-s.on{opacity:1}
+.sto-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sto-s .bg{filter:blur(28px) brightness(.5);transform:scale(1.15)}
+.sto-s .fg.port{object-fit:contain}
+.sto-s.on .fg{animation:stoKB 6.5s linear forwards}
+.sto-s.was .fg{transform:scale(1.07)}
+@keyframes stoKB{from{transform:scale(1)}to{transform:scale(1.07)}}
+.sto::before,.sto::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.sto::before{top:0;height:90px;background:linear-gradient(rgba(0,0,0,.35),transparent)}
+.sto::after{bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.sto-bars{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:3px;z-index:3}
+.sto-bars i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.sto-bars b{display:block;height:100%;width:0;background:#fff}
+.sto-pp{position:absolute;right:14px;top:28px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.sto-pp svg{width:12px;height:12px;fill:currentColor}
+.sto-cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:3;color:#fff;font-size:clamp(18px,2.2vw,26px);font-weight:300;line-height:1.25;text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
+.sto-cap small{display:block;font-size:12px;letter-spacing:.1em;font-weight:400;opacity:.85;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.b3d .amh{margin-top:0}
+@media (max-width:640px){.sto{aspect-ratio:4/5;max-height:min(84vh,760px);border-radius:14px}.sto-cap{left:18px;right:18px;bottom:18px}.sto-bars{left:12px;right:12px;top:12px}.sto-pp{right:10px;top:24px}}
+@media (prefers-reduced-motion:reduce){.sto-s{transition:none}.sto-s.on .fg{animation:none}}
 .car-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .car-track::-webkit-scrollbar{display:none}
 .car-track figure{margin:0;flex:none;height:min(62vh,600px);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--scene)}
@@ -267,6 +290,19 @@ div.f{display:grid;gap:6px;font-size:13px;color:var(--muted);min-width:0;positio
 .cal h3{margin:0 0 6px;font-weight:500;font-size:16px}
 .cal ul{margin:0;padding-left:18px;color:var(--muted)}
 .cal li{margin:6px 0}
+/* card deck of the portrait photos */
+.deck{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px 24px;align-items:center}
+.deck h3{grid-column:1/-1}
+.dk-stage{position:relative;aspect-ratio:3/4;width:calc(100% - 22px);margin:4px 0 18px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dk-stage figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.18);background:var(--scene);cursor:grab;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.dk-stage figure:active{cursor:grabbing}
+.dk-stage img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.dk-n{font-size:48px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+.dk-n small{font-size:14px;color:var(--muted);margin-left:6px;font-weight:400}
+.dk-t{margin:12px 0 4px;font-size:16px;line-height:1.4}
+.dk-hint{margin:0 0 16px;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.deck{grid-template-columns:1fr}.dk-stage{width:78%;justify-self:center;margin-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.dk-stage figure{transition:none}}
 
 footer.foot{padding-block:72px 48px;color:var(--muted);font-size:14px}
 footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:20px}
@@ -413,6 +449,24 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
       <p data-i18n="heroP2">Stay in our Pagliaroom and immerse yourself in the local flavours, traditions, and timeless landscapes of Santo Stefano Quisquina.</p>
     </div>
 
+    <div class="sto" id="sto" role="region" aria-roledescription="carousel" aria-label="Photos of Pagliaroom" data-i18n-aria="carA" tabindex="0">
+      <div class="sto-bars" id="sto-bars" aria-hidden="true"></div>
+      <button class="sto-pp" id="sto-pp" type="button"></button>
+      <div class="sto-cap" id="sto-cap"><small id="sto-n"></small><span id="sto-t"></span></div>
+    </div>
+  </div>
+
+  <section class="block"><div class="wrap">
+    <div class="lead">
+      <h2 data-i18n="leadH">Original stone walls, a timber roof and light from above.</h2>
+      <div class="leadtxt"><p data-i18n="leadP">Designed as a charming, functional open space, the property combines rustic simplicity with all the comforts you need. Enjoy a fully equipped kitchen for preparing meals with local ingredients, a cosy living corner and a private bathroom with a walk-in shower. A mezzanine hosts a welcoming double bed, while a small outdoor space invites you to slow down, soak up the natural light and enjoy the peaceful atmosphere of the village.</p></div>
+    </div>
+    <h3 class="amh" data-i18n="amH">Amenities</h3>
+    <ul class="amen"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></svg><span data-i18n="a1">Wi-Fi</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5zM2 11h2M20 11h2M9 6.5c0-1.2 1-1.4 1-2.6M13 6.5c0-1.2 1-1.4 1-2.6"/></svg><span data-i18n="a2">Fully equipped kitchen (stove, fridge, oven, utensils)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-9M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12.2" r="1.7"/></svg><span data-i18n="a3">Bed linen and towels</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h5v11H5zM6.5 9V6.5h2V9M7.5 4.5v2"/><path d="M14 6.5h3.5a3 3 0 0 1 0 6H14zM14 9.5h-1.5M15.5 12.5l-1 7h2.5l.8-6.6"/></svg><span data-i18n="a8">Shower gel and hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg><span data-i18n="a4">Air Conditioner/Heating</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5M5 9v11h14V9M9.5 20v-6h5v6M9.5 17h5"/><path d="M10 8.5h4" /></svg><span data-i18n="a5">Natural light with a skywindow and traditional stable door</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M10 16.5V8h3.2a2.6 2.6 0 0 1 0 5.2H10"/></svg><span data-i18n="a6">Free parking on the street</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h17l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3zM8 10l3-6M16 10l-3-6M9 13.5v3.5M12 13.5v3.5M15 13.5v3.5"/></svg><span data-i18n="a7">Local welcome products (on request)</span></li></ul>
+  </div></section>
+
+  <section class="block b3d" id="model3d"><div class="wrap">
+    <h3 class="amh" data-i18n="h3D">Explore the house in 3D</h3>
     <div class="stagebox" id="stagebox">
       <div id="stage" aria-label="Interactive 3D model of the house"></div>
       <div class="pins" id="pins"></div>
@@ -434,21 +488,6 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
       </aside>
     </div>
     <nav class="rooms" id="rooms" aria-label="Rooms"></nav>
-  </div>
-
-  <section class="block"><div class="wrap">
-    <div class="lead">
-      <h2 data-i18n="leadH">Original stone walls, a timber roof and light from above.</h2>
-      <div class="leadtxt"><p data-i18n="leadP">Designed as a charming, functional open space, the property combines rustic simplicity with all the comforts you need. Enjoy a fully equipped kitchen for preparing meals with local ingredients, a cosy living corner and a private bathroom with a walk-in shower. A mezzanine hosts a welcoming double bed, while a small outdoor space invites you to slow down, soak up the natural light and enjoy the peaceful atmosphere of the village.</p></div>
-    </div>
-    <div class="carousel" id="car" role="region" aria-roledescription="carousel" aria-label="Photos of Pagliaroom" data-i18n-aria="carA">
-      <div class="car-track" id="car-track" tabindex="0"></div>
-      <button class="car-nav prev" id="car-p" type="button" aria-label="Previous photo" data-i18n-aria="prevPh">‹</button>
-      <button class="car-nav next" id="car-n" type="button" aria-label="Next photo" data-i18n-aria="nextPh">›</button>
-      <div class="car-foot"><div class="car-dots"><div class="car-strip" id="car-dots"></div></div><div class="car-r"><span class="car-cnt" id="car-cnt"></span><button class="car-pp" id="car-pp" type="button"></button></div></div>
-    </div>
-    <h3 class="amh" data-i18n="amH">Amenities</h3>
-    <ul class="amen"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></svg><span data-i18n="a1">Wi-Fi</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5zM2 11h2M20 11h2M9 6.5c0-1.2 1-1.4 1-2.6M13 6.5c0-1.2 1-1.4 1-2.6"/></svg><span data-i18n="a2">Fully equipped kitchen (stove, fridge, oven, utensils)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-9M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12.2" r="1.7"/></svg><span data-i18n="a3">Bed linen and towels</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h5v11H5zM6.5 9V6.5h2V9M7.5 4.5v2"/><path d="M14 6.5h3.5a3 3 0 0 1 0 6H14zM14 9.5h-1.5M15.5 12.5l-1 7h2.5l.8-6.6"/></svg><span data-i18n="a8">Shower gel and hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg><span data-i18n="a4">Air Conditioner/Heating</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5M5 9v11h14V9M9.5 20v-6h5v6M9.5 17h5"/><path d="M10 8.5h4" /></svg><span data-i18n="a5">Natural light with a skywindow and traditional stable door</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M10 16.5V8h3.2a2.6 2.6 0 0 1 0 5.2H10"/></svg><span data-i18n="a6">Free parking on the street</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h17l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3zM8 10l3-6M16 10l-3-6M9 13.5v3.5M12 13.5v3.5M15 13.5v3.5"/></svg><span data-i18n="a7">Local welcome products (on request)</span></li></ul>
   </div></section>
 
   <section class="block" id="book"><div class="wrap">
@@ -486,12 +525,19 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
         </ul>
       </aside>
       </div>
+      <div class="col">
       <section class="mapcard" aria-labelledby="map-h">
         <header class="mh"><h3 id="map-h" data-i18n="mapH">Around Pagliaroom</h3></header>
         <div class="mapbox"><svg id="map" role="img" aria-label="Map of Pagliaroom's surroundings with nearby places"></svg></div>
         <div class="poi" id="poi"></div>
         <p class="mapnote" data-i18n="mapNote">Pagliaroom's circle shows the area, not the exact address. Distances are straight-line from the house.</p>
       </section>
+      <section class="cal deck" aria-labelledby="dk-h">
+        <h3 id="dk-h" data-i18n="dkH">More views</h3>
+        <div class="dk-stage" id="dk" role="group" aria-roledescription="carousel" aria-labelledby="dk-h"></div>
+        <div class="dk-txt"><div class="dk-n"><span id="dk-n">01</span><small id="dk-of"></small></div><p class="dk-t" id="dk-t" aria-live="polite"></p><p class="dk-hint" data-i18n="dkHint">Drag the photo sideways, or tap it.</p><button class="btn ghost" id="dk-next" type="button"><span data-i18n="nextPh">Next photo</span> →</button></div>
+      </section>
+      </div>
     </div>
   </div></section>
 </main>
@@ -619,7 +665,7 @@ const IT={navHouse:"La casa",navProject:"Il progetto",navYours:"La tua Pagliaroo
  leadP:"Pensata come un open space accogliente e funzionale, la casa unisce semplicità rustica e tutti i comfort necessari. Una cucina completamente attrezzata per preparare piatti con ingredienti locali, un piccolo angolo living e un bagno privato con doccia walk-in. Il soppalco ospita un accogliente letto matrimoniale, mentre un piccolo spazio esterno invita a rallentare, godersi la luce naturale e l’atmosfera tranquilla del borgo.",l1:"Cucina completamente attrezzata per preparare piatti semplici con ingredienti locali",l2:"Piccolo angolo living con sedute e dettagli dal design essenziale",l3:"Bagno privato con finiture curate e doccia walk-in",l4:"Sul soppalco, un’accogliente zona notte con letto matrimoniale",l5:"Piccolo spazio esterno per rilassarsi e godersi il borgo e la luce naturale",amH:"Servizi",a1:"Wi-Fi",a2:"Cucina completamente attrezzata (piano cottura, frigorifero, forno, utensili)",a3:"Biancheria da letto e asciugamani",a8:"Bagnoschiuma e asciugacapelli",a4:"Aria condizionata/riscaldamento",a5:"Luce naturale dal lucernario e dalla tradizionale porta a due ante orizzontali",a6:"Parcheggio gratuito in strada",a7:"Prodotti locali di benvenuto (su richiesta)",igA:"Pagliaroom su Instagram",seeProj:"Vedi il progetto",
  f1:"ospiti, un letto matrimoniale",f2:"piano terra, più un soppalco",f3:"bagno con doccia",f4b:"Cucina",f4:"lavello, piano cottura e isola-tavolo",
  reqH:"Richiedi le tue date",reqP:"L'host conferma disponibilità e prezzo prima di qualsiasi prenotazione.",
- checkin:"Arrivo",soundOn:"Audio attivo",carA:"Foto di Pagliaroom",gbOpen:"Libro degli ospiti",gbTitle:"Libro degli ospiti",gbSub:"I messaggi lasciati da chi ha soggiornato a Pagliaroom.",gbEmpty:"Ancora nessun messaggio. Hai soggiornato da noi? Scrivi tu la prima pagina.",gbLoading:"Apro il libro…",gbLeave:"Lascia un messaggio",gbName:"Il tuo nome",gbFrom:"Da dove vieni (facoltativo)",gbStay:"Quando hai soggiornato (facoltativo)",gbRate:"Valutazione (facoltativa)",gbMsg:"Il tuo messaggio",gbMsgPh:"Cosa ti è piaciuto? Qualche consiglio per i prossimi ospiti?",gbConsent:"Accetto che il mio nome, la mia provenienza e il mio messaggio siano pubblicati su questo sito.",gbSend:"Firma il libro",gbErr:"Inserisci il tuo nome e un messaggio, e spunta la casella.",gbModNote:"Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbMailNote:"L’invio apre la tua app di posta con il messaggio indirizzato a noi. Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbAdminNote:"Gestisci tu questo libro: ciò che aggiungi qui viene pubblicato subito.",gbThanks:"Grazie! Il tuo messaggio apparirà dopo che l’avremo letto.",gbThanksMail:"Grazie! Se la tua app di posta non si è aperta, scrivi a {c}.",gbPublished:"Pubblicato nel libro.",gbPending:"In attesa della tua approvazione ({n})",gbApprove:"Pubblica",gbDelete:"Elimina",gbRemove:"Togli dal libro",gbDelQ:"Eliminare definitivamente questo messaggio?",gbFail:"Spiacenti, non è stato salvato. Riprova o scrivi a {c}.",gbStarA:"{n} su 5",gbSubj:"Messaggio per il libro degli ospiti da {n}",gbClose:"Chiudi il libro degli ospiti",gbStay2:"Soggiorno",gbRating:"Valutazione",prevPh:"Foto precedente",nextPh:"Foto successiva",pausePh:"Metti in pausa",playPh:"Avvia la presentazione",entrance:"Ingresso",skylight:"Lucernario",roof:"Sul tetto",ySubj:"La tua Pagliaroom: una piccola casa in Sicilia",
+ checkin:"Arrivo",soundOn:"Audio attivo",carA:"Foto di Pagliaroom",dkH:"Altri scorci",dkHint:"Trascina la foto di lato, o toccala.",h3D:"Esplora la casa in 3D",gbOpen:"Libro degli ospiti",gbTitle:"Libro degli ospiti",gbSub:"I messaggi lasciati da chi ha soggiornato a Pagliaroom.",gbEmpty:"Ancora nessun messaggio. Hai soggiornato da noi? Scrivi tu la prima pagina.",gbLoading:"Apro il libro…",gbLeave:"Lascia un messaggio",gbName:"Il tuo nome",gbFrom:"Da dove vieni (facoltativo)",gbStay:"Quando hai soggiornato (facoltativo)",gbRate:"Valutazione (facoltativa)",gbMsg:"Il tuo messaggio",gbMsgPh:"Cosa ti è piaciuto? Qualche consiglio per i prossimi ospiti?",gbConsent:"Accetto che il mio nome, la mia provenienza e il mio messaggio siano pubblicati su questo sito.",gbSend:"Firma il libro",gbErr:"Inserisci il tuo nome e un messaggio, e spunta la casella.",gbModNote:"Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbMailNote:"L’invio apre la tua app di posta con il messaggio indirizzato a noi. Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbAdminNote:"Gestisci tu questo libro: ciò che aggiungi qui viene pubblicato subito.",gbThanks:"Grazie! Il tuo messaggio apparirà dopo che l’avremo letto.",gbThanksMail:"Grazie! Se la tua app di posta non si è aperta, scrivi a {c}.",gbPublished:"Pubblicato nel libro.",gbPending:"In attesa della tua approvazione ({n})",gbApprove:"Pubblica",gbDelete:"Elimina",gbRemove:"Togli dal libro",gbDelQ:"Eliminare definitivamente questo messaggio?",gbFail:"Spiacenti, non è stato salvato. Riprova o scrivi a {c}.",gbStarA:"{n} su 5",gbSubj:"Messaggio per il libro degli ospiti da {n}",gbClose:"Chiudi il libro degli ospiti",gbStay2:"Soggiorno",gbRating:"Valutazione",prevPh:"Foto precedente",nextPh:"Foto successiva",pausePh:"Metti in pausa",playPh:"Avvia la presentazione",entrance:"Ingresso",skylight:"Lucernario",roof:"Sul tetto",ySubj:"La tua Pagliaroom: una piccola casa in Sicilia",
  cr1:"Progetto e ristrutturazione con la guida e il supporto dello",cr2:"Ideazione della cucina della interior designer",
  yH:"La tua Pagliaroom",yP:"Sogni una piccola casa tutta tua in Sicilia? Ci siamo passati: trovare un vecchio edificio in pietra, farlo rilevare, progettare e ristrutturare. Possiamo guidarti in ogni passo, oppure gestire il progetto per te.",
  o1h:"Guida",o1p:"Per chi vuole fare da sé, con qualcuno al proprio fianco. Condividiamo ciò che abbiamo imparato: da dove iniziare, quali domande fare, a chi rivolgersi e a cosa fare attenzione lungo il percorso.",
@@ -644,7 +690,7 @@ const IT={navHouse:"La casa",navProject:"Il progetto",navYours:"La tua Pagliaroo
  tour:"Tour",stopTour:"Ferma il tour",playTour:"Rivedi il tour",outside:"Esterno",inside:"Interno",err3d:"Il modello 3D non si avvia in questo browser. Usa i pulsanti delle stanze qui sotto per vedere le foto."};
 const EN={hint:"Drag to turn · scroll to zoom",seeInside:"See inside",streetView:"← Street view",photoN:"Open photo {i} of {n}",photo:"photo",openFull:"Open {t} full screen",
  show:"Show {n}",inArea:"in this area",east:"east",fromP:"from Pagliaroom",pick:"Tap a place on the map, or pick one:",allPlaces:"← All places",gmaps:"Photos and directions on Google Maps ↗",
- night:"night",nights:"nights",soundOn:"Sound on",carA:"Photos of Pagliaroom",gbOpen:"Guestbook",gbTitle:"Guestbook",gbSub:"Notes left by the people who stayed at Pagliaroom.",gbEmpty:"No messages yet. Stayed with us? Be the first to write in the book.",gbLoading:"Opening the book…",gbLeave:"Leave a message",gbName:"Your name",gbFrom:"Where you’re from (optional)",gbStay:"When you stayed (optional)",gbRate:"Rating (optional)",gbMsg:"Your message",gbMsgPh:"What did you enjoy? Any tips for the next guests?",gbConsent:"I agree that my name, where I’m from and my message are shown on this site.",gbSend:"Sign the book",gbErr:"Please add your name and a message, and tick the box.",gbModNote:"We read every message before it appears in the book.",gbMailNote:"Sending opens your email app with the message addressed to us. We read every message before it appears in the book.",gbAdminNote:"You manage this book: what you add here is published straight away.",gbThanks:"Thank you! Your message will appear once we’ve read it.",gbThanksMail:"Thank you! If your email app didn’t open, write to {c}.",gbPublished:"Published in the book.",gbPending:"Waiting for your approval ({n})",gbApprove:"Publish",gbDelete:"Delete",gbRemove:"Remove from the book",gbDelQ:"Delete this message for good?",gbFail:"Sorry, that didn’t save. Try again, or write to {c}.",gbStarA:"{n} out of 5",gbSubj:"Guestbook message from {n}",gbClose:"Close the guestbook",gbStay2:"Stayed",gbRating:"Rating",prevPh:"Previous photo",nextPh:"Next photo",pausePh:"Pause slideshow",playPh:"Play slideshow",entrance:"Entrance",skylight:"Skylight",roof:"On the roof",ySubj:"Your Pagliaroom: a little house in Sicily",startTour:"Take the tour",igA:"Pagliaroom on Instagram",seeProj:"See the project",sendMail:"Send by email",mailAlt:"If your email app doesn’t open, copy the request and send it to {c}.",nextPhoto:"Photo {i} of {n}. Show the next photo",soundOff:"Sound off",playRec:"Play the record",stopRec:"Stop the record",addDate:"Add date",prevM:"Previous month",nextM:"Next month",selDates:"Select your dates",priceConf:"Price on confirmation",perNight:"/ night",
+ night:"night",nights:"nights",soundOn:"Sound on",carA:"Photos of Pagliaroom",dkH:"More views",dkHint:"Drag the photo sideways, or tap it.",h3D:"Explore the house in 3D",gbOpen:"Guestbook",gbTitle:"Guestbook",gbSub:"Notes left by the people who stayed at Pagliaroom.",gbEmpty:"No messages yet. Stayed with us? Be the first to write in the book.",gbLoading:"Opening the book…",gbLeave:"Leave a message",gbName:"Your name",gbFrom:"Where you’re from (optional)",gbStay:"When you stayed (optional)",gbRate:"Rating (optional)",gbMsg:"Your message",gbMsgPh:"What did you enjoy? Any tips for the next guests?",gbConsent:"I agree that my name, where I’m from and my message are shown on this site.",gbSend:"Sign the book",gbErr:"Please add your name and a message, and tick the box.",gbModNote:"We read every message before it appears in the book.",gbMailNote:"Sending opens your email app with the message addressed to us. We read every message before it appears in the book.",gbAdminNote:"You manage this book: what you add here is published straight away.",gbThanks:"Thank you! Your message will appear once we’ve read it.",gbThanksMail:"Thank you! If your email app didn’t open, write to {c}.",gbPublished:"Published in the book.",gbPending:"Waiting for your approval ({n})",gbApprove:"Publish",gbDelete:"Delete",gbRemove:"Remove from the book",gbDelQ:"Delete this message for good?",gbFail:"Sorry, that didn’t save. Try again, or write to {c}.",gbStarA:"{n} out of 5",gbSubj:"Guestbook message from {n}",gbClose:"Close the guestbook",gbStay2:"Stayed",gbRating:"Rating",prevPh:"Previous photo",nextPh:"Next photo",pausePh:"Pause slideshow",playPh:"Play slideshow",entrance:"Entrance",skylight:"Skylight",roof:"On the roof",ySubj:"Your Pagliaroom: a little house in Sicily",startTour:"Take the tour",igA:"Pagliaroom on Instagram",seeProj:"See the project",sendMail:"Send by email",mailAlt:"If your email app doesn’t open, copy the request and send it to {c}.",nextPhoto:"Photo {i} of {n}. Show the next photo",soundOff:"Sound off",playRec:"Play the record",stopRec:"Stop the record",addDate:"Add date",prevM:"Previous month",nextM:"Next month",selDates:"Select your dates",priceConf:"Price on confirmation",perNight:"/ night",
  e1:"Choose a check-in and a check-out date.",e2:"Check-out must be after check-in.",e3:"Add your name.",e4:"Add an email or phone number so the host can reply.",
  rq:"Booking request",rqDates:"Dates",to:"to",rqGuests:"Guests",rqName:"Name",rqContact:"Contact",rqMsg:"Message",
  ready:"Your request is ready. Copy it and send it to the host. Nothing is booked until the host confirms.",readyTo:"Your request is ready. Send it by email to {c}. Nothing is booked until the host confirms.",
@@ -818,35 +864,46 @@ function showPoi(id){const box=$("poi");poiId=id;const p=POIS.find(q=>q.id===id)
   box.querySelector("p").textContent=tr(p,"d");box.querySelector("a").href=p.g;box.querySelector("a").textContent=tt("gmaps");box.querySelector(".back2").onclick=()=>showPoi(null);}
 showPoi(null);
 /* ---- photo carousel ---- */
-const GAL=[{"src": "assets/photos/gallery-01.jpg", "en": "The stone facade with open shutters, the bistro table and the stable door", "it": "La facciata in pietra con le persiane aperte, il tavolino e la porta"}, {"src": "assets/photos/gallery-02.jpg", "en": "The front door and the iron ring set in the stone wall", "it": "La porta d’ingresso e l’anello di ferro nel muro in pietra"}, {"src": "assets/photos/gallery-03.jpg", "en": "The iron house number on the stone", "it": "Il numero civico in ferro sulla pietra"}, {"src": "assets/photos/gallery-04.jpg", "en": "A block of local stone as the first step of the mint-green spiral stair", "it": "Un blocco di pietra locale come primo gradino della scala a chiocciola"}, {"src": "assets/photos/gallery-05.jpg", "en": "The oak kitchen island with its hob and two steel stools", "it": "L’isola in rovere con il piano cottura e due sgabelli in acciaio"}, {"src": "assets/photos/gallery-06.jpg", "en": "Looking in from the front door: the spiral stair and the kitchen", "it": "Dalla porta d’ingresso: la scala a chiocciola e la cucina"}, {"src": "assets/photos/gallery-07.jpg", "en": "The kitchen, the stone wall and the spiral stair", "it": "La cucina, il muro in pietra e la scala a chiocciola"}, {"src": "assets/photos/gallery-08.jpg", "en": "The spiral stair, dried grasses and the inner wooden door", "it": "La scala a chiocciola, le erbe secche e la porta interna in legno"}, {"src": "assets/photos/gallery-09.jpg", "en": "The timber roof and the skylight above the double-height space", "it": "Il tetto in legno e il lucernario sopra la doppia altezza"}, {"src": "assets/photos/gallery-10.jpg", "en": "The stone facade at dusk, lit from within", "it": "La facciata in pietra al tramonto, illuminata dall’interno"}, {"src": "assets/photos/gallery-11.jpg", "en": "The kitchen corner: sink, oak shelf and hanging glasses", "it": "L’angolo cucina: lavello, mensola in legno e calici appesi"}, {"src": "assets/photos/gallery-12.jpg", "en": "The bathroom: backlit oval mirror and fluted glass shower", "it": "Il bagno: specchio ovale retroilluminato e doccia in vetro cannettato"}, {"src": "assets/photos/gallery-13.jpg", "en": "The spiral stair seen from the loft", "it": "La scala a chiocciola vista dal soppalco"}, {"src": "assets/photos/gallery-14.jpg", "en": "The sliding bathroom door and the sofa against the stone wall", "it": "La porta scorrevole del bagno e il divano contro il muro in pietra"}, {"src": "assets/photos/gallery-15.jpg", "en": "The kitchen seen through the front door at dusk", "it": "La cucina vista dalla porta d’ingresso al tramonto"}, {"src": "assets/photos/gallery-16.jpg", "en": "The bathroom basin, mirror and shower", "it": "Il lavabo, lo specchio e la doccia del bagno"}, {"src": "assets/photos/gallery-17.jpg", "en": "The kitchen under the loft and the spiral stair", "it": "La cucina sotto il soppalco e la scala a chiocciola"}, {"src": "assets/photos/gallery-18.jpg", "en": "An oak drawer of the island, with lemon and parsley", "it": "Un cassetto in legno dell’isola, con limone e prezzemolo"}, {"src": "assets/photos/gallery-19.jpg", "en": "The island, the stone niche with shelves and the kitchen counter", "it": "L’isola, la nicchia in pietra con le mensole e il piano cucina"}, {"src": "assets/photos/gallery-20.jpg", "en": "The bathroom window from the street at dusk", "it": "La finestra del bagno dalla strada al tramonto"}, {"src": "assets/photos/gallery-21.jpg", "en": "A bottle and two glasses on the island", "it": "Una bottiglia e due calici sull’isola"}, {"src": "assets/photos/gallery-22.jpg", "en": "The kitchen island and the spiral stair", "it": "L’isola della cucina e la scala a chiocciola"}];
-(function(){const tr=$("car-track"),dots=$("car-dots"),n=GAL.length;
-  GAL.forEach((g,i)=>{const f=document.createElement("figure"),im=document.createElement("img");im.src=g.src;im.loading=i<2?"eager":"lazy";im.decoding="async";im.dataset.i=i;f.appendChild(im);tr.appendChild(f);
-    const d=document.createElement("button");d.type="button";d.onclick=()=>go(i);dots.appendChild(d);});
-  const figs=[...tr.children];
-  function idx(){const x=tr.scrollLeft;let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft-tr.offsetLeft-x);if(d<bd){bd=d;best=i;}});
-    if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)best=Math.max(best,n-1);return best;}
-  function go(i){i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:figs[i].offsetLeft-tr.offsetLeft,behavior:still?"auto":"smooth"});}
-  function upd(){const i=idx();$("car-cnt").textContent=`${i+1} / ${n}`;[...dots.children].forEach((d,k)=>{d.setAttribute("aria-current",k===i);d.setAttribute("aria-label",tt("photoN",{i:k+1,n}));});
-    {const W=5,w=Math.max(0,Math.min(n-W,i-2));dots.style.transform=`translateX(${-w*12}px)`;[...dots.children].forEach((d,k)=>{const q=k-w,L=w>0,Rr=w+W<n;let sc=1;if(q<0||q>=W)sc=0;else if(L&&q===0||Rr&&q===W-1)sc=.45;else if(L&&q===1||Rr&&q===W-2)sc=.72;if(k===i)sc=1;d.style.transform=`scale(${sc})`;});}
-    $("car-p").disabled=tr.scrollLeft<4;$("car-n").disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;}
-  $("car-p").onclick=()=>go(idx()-1);$("car-n").onclick=()=>go(idx()+1);
-  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx()+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(idx()-1);}});
-  let t;tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(upd,60);},{passive:true});addEventListener("resize",upd);
-  tr.querySelectorAll("img").forEach(im=>im.addEventListener("load",upd));
-  /* autoplay: every 4.5 s, loops; pauses on hover, focus, touch, hidden tab, off-screen; off for reduced motion */
-  const PLAY='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z"/></svg>',PAUSE='<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>';
-  let on=!matchMedia("(prefers-reduced-motion: reduce)").matches,hold=0,vis=true,timer=null;const car=$("car"),pp=$("car-pp");
-  function ppUI(){pp.innerHTML=on?PAUSE:PLAY;pp.setAttribute("aria-label",tt(on?"pausePh":"playPh"));}
-  function tick(){if(!on||hold||!vis||document.hidden)return;const i=idx();(i>=n-1||tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)?go(0):go(i+1);}
-  function arm(){clearInterval(timer);timer=setInterval(tick,4500);}
-  pp.onclick=()=>{on=!on;ppUI();arm();};
-  car.addEventListener("mouseenter",()=>hold|=1);car.addEventListener("mouseleave",()=>{hold&=~1;arm();});
-  car.addEventListener("focusin",()=>hold|=2);car.addEventListener("focusout",()=>{hold&=~2;arm();});
-  let tu;tr.addEventListener("pointerdown",()=>{hold|=4;clearTimeout(tu);});tr.addEventListener("touchstart",()=>{hold|=4;clearTimeout(tu);},{passive:true});
-  const rel=()=>{clearTimeout(tu);tu=setTimeout(()=>{hold&=~4;arm();},6000);};tr.addEventListener("pointerup",rel);tr.addEventListener("touchend",rel);
-  if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.3}).observe(car);
-  ppUI();arm();
-  window.carLang=()=>{ppUI();figs.forEach((f,i)=>{f.firstChild.alt=LANG==="it"?GAL[i].it:GAL[i].en;});upd();};carLang();})();
+const GAL=[{"src": "assets/photos/gallery-01.jpg", "en": "The stone facade with open shutters, the bistro table and the stable door", "it": "La facciata in pietra con le persiane aperte, il tavolino e la porta"}, {"src": "assets/photos/gallery-02.jpg", "en": "The front door and the iron ring set in the stone wall", "it": "La porta d’ingresso e l’anello di ferro nel muro in pietra", "p": 1, "d": 1}, {"src": "assets/photos/gallery-03.jpg", "en": "The iron house number on the stone", "it": "Il numero civico in ferro sulla pietra", "d": 1}, {"src": "assets/photos/gallery-04.jpg", "en": "A block of local stone as the first step of the mint-green spiral stair", "it": "Un blocco di pietra locale come primo gradino della scala a chiocciola", "d": 1}, {"src": "assets/photos/gallery-05.jpg", "en": "The oak kitchen island with its hob and two steel stools", "it": "L’isola in rovere con il piano cottura e due sgabelli in acciaio", "d": 1}, {"src": "assets/photos/gallery-06.jpg", "en": "Looking in from the front door: the spiral stair and the kitchen", "it": "Dalla porta d’ingresso: la scala a chiocciola e la cucina", "p": 1, "d": 1}, {"src": "assets/photos/gallery-07.jpg", "en": "The kitchen, the stone wall and the spiral stair", "it": "La cucina, il muro in pietra e la scala a chiocciola"}, {"src": "assets/photos/gallery-08.jpg", "en": "The spiral stair, dried grasses and the inner wooden door", "it": "La scala a chiocciola, le erbe secche e la porta interna in legno"}, {"src": "assets/photos/gallery-09.jpg", "en": "The timber roof and the skylight above the double-height space", "it": "Il tetto in legno e il lucernario sopra la doppia altezza", "p": 1, "d": 1}, {"src": "assets/photos/gallery-10.jpg", "en": "The stone facade at dusk, lit from within", "it": "La facciata in pietra al tramonto, illuminata dall’interno"}, {"src": "assets/photos/gallery-11.jpg", "en": "The kitchen corner: sink, oak shelf and hanging glasses", "it": "L’angolo cucina: lavello, mensola in legno e calici appesi", "p": 1, "d": 1}, {"src": "assets/photos/gallery-12.jpg", "en": "The bathroom: backlit oval mirror and fluted glass shower", "it": "Il bagno: specchio ovale retroilluminato e doccia in vetro cannettato"}, {"src": "assets/photos/gallery-13.jpg", "en": "The spiral stair seen from the loft", "it": "La scala a chiocciola vista dal soppalco"}, {"src": "assets/photos/gallery-14.jpg", "en": "The sliding bathroom door and the sofa against the stone wall", "it": "La porta scorrevole del bagno e il divano contro il muro in pietra"}, {"src": "assets/photos/gallery-15.jpg", "en": "The kitchen seen through the front door at dusk", "it": "La cucina vista dalla porta d’ingresso al tramonto"}, {"src": "assets/photos/gallery-16.jpg", "en": "The bathroom basin, mirror and shower", "it": "Il lavabo, lo specchio e la doccia del bagno", "p": 1, "d": 1}, {"src": "assets/photos/gallery-17.jpg", "en": "The kitchen under the loft and the spiral stair", "it": "La cucina sotto il soppalco e la scala a chiocciola", "p": 1, "d": 1}, {"src": "assets/photos/gallery-18.jpg", "en": "An oak drawer of the island, with lemon and parsley", "it": "Un cassetto in legno dell’isola, con limone e prezzemolo", "p": 1, "d": 1}, {"src": "assets/photos/gallery-19.jpg", "en": "The island, the stone niche with shelves and the kitchen counter", "it": "L’isola, la nicchia in pietra con le mensole e il piano cucina"}, {"src": "assets/photos/gallery-20.jpg", "en": "The bathroom window from the street at dusk", "it": "La finestra del bagno dalla strada al tramonto", "p": 1, "d": 1}, {"src": "assets/photos/gallery-21.jpg", "en": "A bottle and two glasses on the island", "it": "Una bottiglia e due calici sull’isola"}, {"src": "assets/photos/gallery-22.jpg", "en": "The kitchen island and the spiral stair", "it": "L’isola della cucina e la scala a chiocciola"}];
+/* stories gallery: one photo at a time, slow zoom, cross-fade, story bars; tap right = next, left = back, hold = pause */
+(function(){const SG=GAL.filter(g=>!g.d),box=$("sto"),bars=$("sto-bars"),pp=$("sto-pp"),n=SG.length,D=5500;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slides=SG.map((g,i)=>{const d=document.createElement("div");d.className="sto-s";const fg=new Image();fg.className="fg";fg.decoding="async";fg.loading=i<2?"eager":"lazy";fg.src=g.src;
+    fg.onload=()=>{if(fg.naturalHeight>fg.naturalWidth*1.05&&!d.querySelector(".bg")){const bg=new Image();bg.className="bg";bg.alt="";bg.src=g.src;d.insertBefore(bg,fg);fg.classList.add("port");}};
+    d.appendChild(fg);box.insertBefore(d,bars);const bar=document.createElement("i");bar.appendChild(document.createElement("b"));bars.appendChild(bar);return d;});
+  let i=0,t0=performance.now(),el=0,on=!reduce,held=false,vis=false,prev=null,pressT=0;
+  function lang(){const g=SG[i];$("sto-t").textContent=LANG==="it"?g.it:g.en;$("sto-n").textContent=String(i+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
+    slides.forEach((d,k)=>{d.querySelector(".fg").alt=LANG==="it"?SG[k].it:SG[k].en;});pp.innerHTML=on?'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>':'<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z"/></svg>';pp.setAttribute("aria-label",tt(on?"pausePh":"playPh"));}
+  function show(k){k=(k+n)%n;if(prev)prev.classList.remove("was");const old=slides[i];if(k!==i){old.classList.remove("on");old.classList.add("was");prev=old;}
+    i=k;const d=slides[i];d.classList.remove("was");const fg=d.querySelector(".fg");fg.style.animation="none";fg.offsetHeight;fg.style.animation="";d.classList.add("on");
+    const nx=slides[(i+1)%n].querySelector(".fg");nx.loading="eager";
+    [...bars.children].forEach((b,j)=>b.firstChild.style.width=j<i?"100%":"0");el=0;t0=performance.now();lang();}
+  function running(){return on&&!held&&vis&&!document.hidden;}
+  (function loop(now){if(running()){el+=now-t0;const f=Math.min(1,el/D);bars.children[i].firstChild.style.width=f*100+"%";if(f>=1)show(i+1);}t0=now;
+    slides[i].querySelector(".fg").style.animationPlayState=running()||!on?"running":"paused";requestAnimationFrame(loop);})(performance.now());
+  pp.onclick=e=>{e.stopPropagation();on=!on;lang();};
+  box.addEventListener("pointerdown",e=>{if(e.target===pp)return;pressT=performance.now();held=true;});
+  box.addEventListener("pointerup",e=>{if(e.target===pp)return;held=false;if(performance.now()-pressT>350)return;const r=box.getBoundingClientRect();show(e.clientX-r.left<r.width*.35?i-1:i+1);});
+  box.addEventListener("pointercancel",()=>held=false);box.addEventListener("pointerleave",()=>held=false);
+  box.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();show(i+1);}else if(e.key==="ArrowLeft"){e.preventDefault();show(i-1);}else if(e.key===" "&&e.target===box){e.preventDefault();on=!on;lang();}});
+  if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.35}).observe(box);else vis=true;
+  window.carLang=lang;show(0);})();
+/* card deck: the portrait photos, stacked; drag or tap the top card to send it to the back */
+(function(){const P=GAL.filter(g=>g.d),n=P.length,st=$("dk");if(!st||!n)return;let order=P.map((_,i)=>i);const rot=[0,-3,3.5,-5];
+  const figs=P.map((g,i)=>{const f=document.createElement("figure"),im=new Image();im.src=g.src;im.loading=i<3?"eager":"lazy";im.decoding="async";f.appendChild(im);st.appendChild(f);return f;});
+  const pad=x=>String(x).padStart(2,"0");
+  function lay(){order.forEach((k,pos)=>{const f=figs[k];f.style.zIndex=n-pos;f.style.opacity=pos<4?1:0;f.setAttribute("aria-hidden",pos?"true":"false");
+      f.style.transform=pos===0?"none":`translate(${pos*7}px,${pos*9}px) rotate(${rot[Math.min(pos,3)]}deg) scale(${1-pos*.035})`;});
+    $("dk-n").textContent=pad(order[0]+1);$("dk-of").textContent="/ "+pad(n);lang();}
+  function lang(){const g=P[order[0]];$("dk-t").textContent=LANG==="it"?g.it:g.en;figs.forEach((f,k)=>f.firstChild.alt=LANG==="it"?P[k].it:P[k].en);}
+  let busy=false;function next(dir){if(busy)return;busy=true;const f=figs[order[0]];f.style.transform=`translate(${(dir||1)*115}%,-4%) rotate(${(dir||1)*16}deg)`;f.style.opacity=0;
+    setTimeout(()=>{order.push(order.shift());lay();busy=false;},260);}
+  $("dk-next").onclick=()=>next(1);
+  let sx=null,cur=null,dx=0;st.addEventListener("pointerdown",e=>{if(busy)return;cur=figs[order[0]];sx=e.clientX;dx=0;cur.style.transition="none";try{cur.setPointerCapture(e.pointerId);}catch(_){}});
+  st.addEventListener("pointermove",e=>{if(sx==null)return;dx=e.clientX-sx;cur.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;});
+  const end=()=>{if(sx==null)return;cur.style.transition="";sx=null;if(Math.abs(dx)>70)next(Math.sign(dx));else if(Math.abs(dx)<6)next(1);else lay();};
+  st.addEventListener("pointerup",end);st.addEventListener("pointercancel",()=>{if(sx==null)return;cur.style.transition="";sx=null;lay();});
+  window.dkLang=lang;lay();})();
 /* ---- guestbook: approved messages are public; new ones wait for the host ----
    On claude.ai: reviews live in the page's shared store ("reviews", host writes),
    members' messages wait in "submissions/<their id>", and everyone else sends by email.
@@ -1454,7 +1511,7 @@ function applyLang(l){LANG=l;try{localStorage.setItem("pagliaroom-lang",l);}catc
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=tt(e.dataset.i18nPh);});
   document.querySelectorAll("[data-i18n-aria]").forEach(e=>{e.setAttribute("aria-label",tt(e.dataset.i18nAria));});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  buildRooms();buildSheets();drawMap();showPoi(poiId);upd();if(window.carLang)carLang();if(window.gbLang)gbLang();
+  buildRooms();buildSheets();drawMap();showPoi(poiId);upd();if(window.carLang)carLang();if(window.gbLang)gbLang();if(window.dkLang)dkLang();
   if(cur)openArea(cur.id,true);else if(tour.on)tourCaption();else{$("hint").textContent=tt("hint");setBase(base);}
   if(model&&model.relabel)model.relabel();tourChip();
   if(!$("done").hidden)$("req").requestSubmit();}
