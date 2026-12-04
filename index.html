@@ -149,14 +149,18 @@ section.block{padding-block:72px 0}
 @keyframes stoKB{from{transform:scale(1)}to{transform:scale(1.07)}}
 .sto::before,.sto::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 .sto::before{top:0;height:90px;background:linear-gradient(rgba(0,0,0,.35),transparent)}
-.sto::after{bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.sto::after{bottom:0;height:55%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.18) 40%,rgba(0,0,0,.6))}
 .sto-bars{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:3px;z-index:3}
 .sto-bars i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
 .sto-bars b{display:block;height:100%;width:0;background:#fff}
 .sto-pp{position:absolute;right:14px;top:28px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .sto-pp svg{width:12px;height:12px;fill:currentColor}
 .sto-cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:3;color:#fff;font-size:clamp(18px,2.2vw,26px);font-weight:300;line-height:1.25;text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
-.sto-cap small{display:block;font-size:12px;letter-spacing:.1em;font-weight:400;opacity:.85;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.sto-cap small{display:block;font-size:clamp(34px,4.2vw,56px);font-weight:200;line-height:1;letter-spacing:-.01em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+/* no image numbers anywhere */
+#sto-n,.dk-n{display:none!important}
+.dk-txt .dk-t{margin-top:0}
+.sto-cap small em{font-style:normal;font-size:14px;font-weight:400;opacity:.85;margin-left:8px;letter-spacing:.04em}
 .b3d .amh{margin-top:0}
 @media (max-width:640px){.sto{aspect-ratio:4/5;max-height:min(84vh,760px);border-radius:14px}.sto-cap{left:18px;right:18px;bottom:18px}.sto-bars{left:12px;right:12px;top:12px}.sto-pp{right:10px;top:24px}}
 @media (prefers-reduced-motion:reduce){.sto-s{transition:none}.sto-s.on .fg{animation:none}}
@@ -341,6 +345,57 @@ footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 .sheets figcaption span{color:var(--muted);font-size:14px}
 .survey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 #survey{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* project page: expanding photo panels */
+.sheets .bep{grid-column:span 2;display:flex;gap:8px;height:360px;min-width:0}
+.sheets .bep button{position:relative;flex:1;min-width:0;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--scene);transition:flex .7s cubic-bezier(.2,.7,.2,1);width:auto;display:block}
+.sheets .bep button.on{flex:5}
+.sheets .bep img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+.sheets .bep button::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22);transition:opacity .5s;z-index:1}
+.sheets .bep button.on::before{opacity:0}
+.sheets .bep button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.18) 40%,rgba(0,0,0,.6));opacity:0;transition:opacity .5s;z-index:1}
+.sheets .bep button.on::after{opacity:1}
+.bep-c{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff;text-align:left;display:grid;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .4s .25s,transform .4s .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.bep-c b{font-weight:400;font-size:17px;overflow:hidden;text-overflow:ellipsis}.bep-c small{font-size:13px;opacity:.85}
+.sheets .bep button.on .bep-c{opacity:1;transform:none}
+@media (max-width:1000px){.sheets .bep{grid-column:1/-1}}
+@media (max-width:640px){.sheets .bep{flex-direction:column;height:520px}.sheets .bep button.on{flex:4}}
+@media (prefers-reduced-motion:reduce){.sheets .bep button,.bep-c{transition:none}}
+/* project page: the two existing drawings in one card */
+.sheets .surv2{grid-column:span 2}
+.surv2-g{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0}
+.surv2-g .sv{display:flex;flex-direction:column;min-width:0;min-height:0}
+.surv2-g .sv+.sv{border-left:1px solid var(--line)}
+.surv2-g .sv button{flex:1;min-height:0}
+.sv-l{margin:0;padding:12px 16px 14px;border-top:1px solid var(--line);display:grid;gap:2px;align-content:start;min-height:76px}
+.sv-l b{font-weight:500;font-size:15px}.sv-l span{font-size:13px;color:var(--muted)}
+@media (min-width:1001px){#survey .surv2 .sv button img{width:100%;height:100%;max-height:none;object-fit:contain}}
+@media (max-width:1000px){.sheets .surv2{grid-column:1/-1}}
+@media (max-width:640px){.sv-l{padding:10px 12px}.sv-l b{font-size:14px}}
+/* project-page card deck */
+.sheets .bdeck{grid-column:span 2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;min-width:0}
+.sheets .bdeck .dk-stage{height:336px;width:auto;aspect-ratio:3/4;margin:0 22px 24px 0}
+.sheets .bdeck .dk-stage figure{border:0;display:block;background:var(--scene);border-radius:14px}
+.sheets .bdeck .btn{width:auto;display:inline-flex;padding:10px 18px;background:transparent;cursor:pointer;flex:none;border:1px solid var(--line);color:var(--ink)}
+.dk-sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
+/* map and "More views" side by side, same height; deck photo large with text below */
+.book-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.book-top .deck{display:flex;flex-direction:column;margin:0;min-width:0}
+.book-top .deck .dk-stage{width:min(74%,420px);margin:20px auto 34px;align-self:center}
+.book-top .deck .dk-txt{text-align:center;margin-top:auto}
+.book-top .deck .dk-t{font-size:17px}
+.book-top .deck h3{text-align:left;font-size:22px;font-weight:400;margin:0}
+.book-top .deck{padding-top:22px;align-items:stretch}
+#around{padding-bottom:0}
+/* both rows share one grid: same columns, same 32px gaps */
+#book{padding-top:32px}
+#book .cal h3{font-size:22px;font-weight:400;line-height:1.25;margin:0 0 10px}
+#book .cal{padding:22px}
+#book .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:900px){.book-top,#book .book{grid-template-columns:1fr}}
+@media (max-width:640px){.book-top .deck .dk-stage{width:76%;margin:12px auto 30px}}
+.sheets .bdeck .dk-t{margin-bottom:2px}
+@media (max-width:1000px){.sheets .bdeck{grid-column:1/-1}}
+@media (max-width:640px){.sheets .bdeck{grid-template-columns:1fr;gap:8px}.sheets .bdeck .dk-stage{height:auto;width:72%;justify-self:center;margin:4px 0 26px}}
 /* project-page carousel: same look as the house one */
 .sheets .bcar2{grid-column:span 2;margin:0;min-width:0}
 .sheets .bcar2 .car-track figure{border:0;border-radius:18px;background:var(--scene);display:block;flex-direction:initial}
@@ -465,34 +520,24 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
     <ul class="amen"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></svg><span data-i18n="a1">Wi-Fi</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5zM2 11h2M20 11h2M9 6.5c0-1.2 1-1.4 1-2.6M13 6.5c0-1.2 1-1.4 1-2.6"/></svg><span data-i18n="a2">Fully equipped kitchen (stove, fridge, oven, utensils)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-9M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12.2" r="1.7"/></svg><span data-i18n="a3">Bed linen and towels</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h5v11H5zM6.5 9V6.5h2V9M7.5 4.5v2"/><path d="M14 6.5h3.5a3 3 0 0 1 0 6H14zM14 9.5h-1.5M15.5 12.5l-1 7h2.5l.8-6.6"/></svg><span data-i18n="a8">Shower gel and hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg><span data-i18n="a4">Air Conditioner/Heating</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5M5 9v11h14V9M9.5 20v-6h5v6M9.5 17h5"/><path d="M10 8.5h4" /></svg><span data-i18n="a5">Natural light with a skywindow and traditional stable door</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M10 16.5V8h3.2a2.6 2.6 0 0 1 0 5.2H10"/></svg><span data-i18n="a6">Free parking on the street</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h17l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3zM8 10l3-6M16 10l-3-6M9 13.5v3.5M12 13.5v3.5M15 13.5v3.5"/></svg><span data-i18n="a7">Local welcome products (on request)</span></li></ul>
   </div></section>
 
-  <section class="block b3d" id="model3d"><div class="wrap">
-    <h3 class="amh" data-i18n="h3D">Explore the house in 3D</h3>
-    <div class="stagebox" id="stagebox">
-      <div id="stage" aria-label="Interactive 3D model of the house"></div>
-      <div class="pins" id="pins"></div>
-      <div class="hud tl"><span class="hint" id="hint">Drag to turn · scroll to zoom</span></div>
-      <div class="hud bl"><button class="chip tour" id="tour" hidden></button><button class="chip" id="inside">See inside</button><button class="chip" id="back" hidden data-i18n="back">← Back</button></div>
-      <button class="vinyl-chip frame-chip" id="framechip" hidden><span class="lab" data-i18n="seeProj">See the project</span> →</button>
-      <button class="vinyl-chip book-chip" id="bookchip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span class="lab" data-i18n="gbOpen">Guestbook</span></button>
-      <button class="vinyl-chip" id="vinyl" hidden><span class="ic" aria-hidden="true"></span><span class="lab"></span></button>
-      <div class="hud br">
-        <button class="chip" id="snd" aria-pressed="false"></button>
-        <button class="chip" id="t-day" aria-pressed="true" data-i18n="day">Day</button>
-        <button class="chip" id="t-eve" aria-pressed="false" data-i18n="eve">Evening</button>
-      </div>
-      <aside class="sheet" id="sheet" aria-live="polite" aria-hidden="true">
-        <header><div><span class="mono" id="sh-k"></span><h2 id="sh-t"></h2></div><button class="x" id="sh-x" aria-label="Close photos">×</button></header>
-        <p class="desc" id="sh-d"></p>
-        <div class="gallery" id="sh-g"></div>
-        <footer><a class="btn" href="#book" data-i18n="book">Book a stay</a><button class="btn ghost" id="sh-next" data-i18n="nextRoom">Next room →</button></footer>
-      </aside>
+  <section class="block" id="around"><div class="wrap">
+    <div class="book book-top">
+      <section class="mapcard" aria-labelledby="map-h">
+        <header class="mh"><h3 id="map-h" data-i18n="mapH">Around Pagliaroom</h3></header>
+        <div class="mapbox"><svg id="map" role="img" aria-label="Map of Pagliaroom's surroundings with nearby places"></svg></div>
+        <div class="poi" id="poi"></div>
+        <p class="mapnote" data-i18n="mapNote">Pagliaroom's circle shows the area, not the exact address. Distances are straight-line from the house.</p>
+      </section>
+      <section class="cal deck" aria-labelledby="dk-h">
+        <h3 id="dk-h" data-i18n="dkH">More views</h3>
+        <div class="dk-stage" id="dk" role="group" aria-roledescription="carousel" aria-labelledby="dk-h"></div>
+        <div class="dk-txt"><div class="dk-n"><span id="dk-n">01</span><small id="dk-of"></small></div><p class="dk-t" id="dk-t" aria-live="polite"></p><p class="dk-hint" data-i18n="dkHint">Drag the photo sideways, or tap it.</p><button class="btn ghost" id="dk-next" type="button"><span data-i18n="nextPh">Next photo</span> →</button></div>
+      </section>
     </div>
-    <nav class="rooms" id="rooms" aria-label="Rooms"></nav>
   </div></section>
 
   <section class="block" id="book"><div class="wrap">
     <div class="book">
-      <div class="col">
       <form class="req" id="req" novalidate aria-labelledby="req-h">
         <div class="fh"><h3 id="req-h" data-i18n="reqH">Request your dates</h3><p id="book-p" data-i18n="reqP">The host confirms availability and the price before anything is booked.</p></div>
         <div class="row">
@@ -524,21 +569,32 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
           <li id="loc-li" hidden></li>
         </ul>
       </aside>
-      </div>
-      <div class="col">
-      <section class="mapcard" aria-labelledby="map-h">
-        <header class="mh"><h3 id="map-h" data-i18n="mapH">Around Pagliaroom</h3></header>
-        <div class="mapbox"><svg id="map" role="img" aria-label="Map of Pagliaroom's surroundings with nearby places"></svg></div>
-        <div class="poi" id="poi"></div>
-        <p class="mapnote" data-i18n="mapNote">Pagliaroom's circle shows the area, not the exact address. Distances are straight-line from the house.</p>
-      </section>
-      <section class="cal deck" aria-labelledby="dk-h">
-        <h3 id="dk-h" data-i18n="dkH">More views</h3>
-        <div class="dk-stage" id="dk" role="group" aria-roledescription="carousel" aria-labelledby="dk-h"></div>
-        <div class="dk-txt"><div class="dk-n"><span id="dk-n">01</span><small id="dk-of"></small></div><p class="dk-t" id="dk-t" aria-live="polite"></p><p class="dk-hint" data-i18n="dkHint">Drag the photo sideways, or tap it.</p><button class="btn ghost" id="dk-next" type="button"><span data-i18n="nextPh">Next photo</span> →</button></div>
-      </section>
-      </div>
     </div>
+  </div></section>
+
+  <section class="block b3d" id="model3d"><div class="wrap">
+    <h3 class="amh" data-i18n="h3D">Explore the house in 3D</h3>
+    <div class="stagebox" id="stagebox">
+      <div id="stage" aria-label="Interactive 3D model of the house"></div>
+      <div class="pins" id="pins"></div>
+      <div class="hud tl"><span class="hint" id="hint">Drag to turn · scroll to zoom</span></div>
+      <div class="hud bl"><button class="chip tour" id="tour" hidden></button><button class="chip" id="inside">See inside</button><button class="chip" id="back" hidden data-i18n="back">← Back</button></div>
+      <button class="vinyl-chip frame-chip" id="framechip" hidden><span class="lab" data-i18n="seeProj">See the project</span> →</button>
+      <button class="vinyl-chip book-chip" id="bookchip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span class="lab" data-i18n="gbOpen">Guestbook</span></button>
+      <button class="vinyl-chip" id="vinyl" hidden><span class="ic" aria-hidden="true"></span><span class="lab"></span></button>
+      <div class="hud br">
+        <button class="chip" id="snd" aria-pressed="false"></button>
+        <button class="chip" id="t-day" aria-pressed="true" data-i18n="day">Day</button>
+        <button class="chip" id="t-eve" aria-pressed="false" data-i18n="eve">Evening</button>
+      </div>
+      <aside class="sheet" id="sheet" aria-live="polite" aria-hidden="true">
+        <header><div><span class="mono" id="sh-k"></span><h2 id="sh-t"></h2></div><button class="x" id="sh-x" aria-label="Close photos">×</button></header>
+        <p class="desc" id="sh-d"></p>
+        <div class="gallery" id="sh-g"></div>
+        <footer><a class="btn" href="#book" data-i18n="book">Book a stay</a><button class="btn ghost" id="sh-next" data-i18n="nextRoom">Next room →</button></footer>
+      </aside>
+    </div>
+    <nav class="rooms" id="rooms" aria-label="Rooms"></nav>
   </div></section>
 </main>
 
@@ -750,41 +806,31 @@ function sheetCard(box,key,title,sub,cls,list,label){const f=document.createElem
   const c=document.createElement("figcaption");const t=document.createElement("b");t.textContent=title;const s=document.createElement("span");s.textContent=sub;c.append(t,s);f.appendChild(c);box.appendChild(f);}
 Object.assign(IMG,{"before2": {"src": "assets/photos/before2.jpg", "w": 768, "h": 1024}, "before3": {"src": "assets/photos/before3.jpg", "w": 455, "h": 984}, "before4": {"src": "assets/photos/before4.jpg", "w": 768, "h": 1024}, "before5": {"src": "assets/photos/before5.jpg", "w": 768, "h": 1024}});
 const BEFORE=[["before1","Pagliaroom before the renovation","the street front","Pagliaroom prima della ristrutturazione","il fronte su strada"],["before2","The old front door","with the house number","La vecchia porta d’ingresso","con il numero civico"],["before3","The original house number","painted on the stone","Il numero civico originale","dipinto sulla pietra"],["before4","Inside, by the door","the old timber roof","Dentro, vicino alla porta","il vecchio tetto in legno"],["before5","The storeroom walls","stone under the old roof","I muri del magazzino","la pietra sotto il vecchio tetto"]];
-function beforeCar(box,it){if(window.__bcar){clearInterval(window.__bcar.t);if(window.__bcar.io)window.__bcar.io.disconnect();}
-  const n=BEFORE.length,list=BEFORE.map(x=>x[0]),wrap=document.createElement("div");wrap.className="carousel bcar2";wrap.setAttribute("role","region");wrap.setAttribute("aria-roledescription","carousel");wrap.setAttribute("aria-label",tt("survH"));
-  const tr=document.createElement("div");tr.className="car-track";tr.tabIndex=0;
-  const pv=document.createElement("button"),nx=document.createElement("button");pv.className="car-nav prev";nx.className="car-nav next";pv.type=nx.type="button";pv.textContent="‹";nx.textContent="›";pv.setAttribute("aria-label",tt("prevPh"));nx.setAttribute("aria-label",tt("nextPh"));
-  const foot=document.createElement("div");foot.className="car-foot";const dw=document.createElement("div");dw.className="car-dots";const dots=document.createElement("div");dots.className="car-strip";dw.appendChild(dots);
-  const rr=document.createElement("div");rr.className="car-r";const cnt=document.createElement("span");cnt.className="car-cnt";const pp=document.createElement("button");pp.className="car-pp";pp.type="button";rr.append(cnt,pp);foot.append(dw,rr);
-  BEFORE.forEach(([k,t,sub,ti,subi],i)=>{const f=document.createElement("figure"),b=document.createElement("div"),im=document.createElement("img");
-    im.src=IMG[k].src;im.alt=(it?ti:t)+(sub?", "+(it?subi:sub):"");im.loading=i<2?"eager":"lazy";b.appendChild(im);f.appendChild(b);tr.appendChild(f);
-    const d=document.createElement("button");d.type="button";d.onclick=()=>go(i);dots.appendChild(d);});
-  wrap.append(tr,pv,nx,foot);box.appendChild(wrap);
-  const figs=[...tr.children];
-  function idx(){const x=tr.scrollLeft;let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft-tr.offsetLeft-x);if(d<bd){bd=d;best=i;}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)best=Math.max(best,n-1);return best;}
-  function go(i){i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:figs[i].offsetLeft-tr.offsetLeft,behavior:still?"auto":"smooth"});}
-  function upd(){const i=idx();cnt.textContent=`${i+1} / ${n}`;const W=5,w=Math.max(0,Math.min(n-W,i-2));dots.style.transform=`translateX(${-w*12}px)`;
-    [...dots.children].forEach((d,k)=>{d.setAttribute("aria-current",k===i);d.setAttribute("aria-label",tt("photoN",{i:k+1,n}));const q=k-w,L=w>0,Rr=w+W<n;let sc=1;if(q<0||q>=W)sc=0;else if(L&&q===0||Rr&&q===W-1)sc=.45;else if(L&&q===1||Rr&&q===W-2)sc=.72;if(k===i)sc=1;d.style.transform=`scale(${sc})`;});
-    pv.disabled=tr.scrollLeft<4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;}
-  pv.onclick=()=>go(idx()-1);nx.onclick=()=>go(idx()+1);
-  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx()+1);}if(e.key==="ArrowLeft"){e.preventDefault();go(idx()-1);}});
-  let tm;tr.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(upd,60);},{passive:true});addEventListener("resize",upd);tr.querySelectorAll("img").forEach(im=>im.addEventListener("load",upd));
-  const PLAY='<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z"/></svg>',PAUSE='<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>';
-  const st=window.__bcar={on:window.__bcar?window.__bcar.on:!matchMedia("(prefers-reduced-motion: reduce)").matches,hold:0,vis:false,t:null,io:null};
-  const ppUI=()=>{pp.innerHTML=st.on?PAUSE:PLAY;pp.setAttribute("aria-label",tt(st.on?"pausePh":"playPh"));};
-  const tick=()=>{if(!st.on||st.hold||!st.vis||document.hidden)return;const i=idx();(i>=n-1||tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)?go(0):go(i+1);};
-  const arm=()=>{clearInterval(st.t);st.t=setInterval(tick,4500);};
-  pp.onclick=()=>{st.on=!st.on;ppUI();arm();};
-  wrap.addEventListener("mouseenter",()=>st.hold|=1);wrap.addEventListener("mouseleave",()=>{st.hold&=~1;arm();});
-  wrap.addEventListener("focusin",()=>st.hold|=2);wrap.addEventListener("focusout",()=>{st.hold&=~2;arm();});
-  let tu;const hd=()=>{st.hold|=4;clearTimeout(tu);},rel=()=>{clearTimeout(tu);tu=setTimeout(()=>{st.hold&=~4;arm();},6000);};
-  tr.addEventListener("pointerdown",hd);tr.addEventListener("touchstart",hd,{passive:true});tr.addEventListener("pointerup",rel);tr.addEventListener("touchend",rel);
-  if("IntersectionObserver"in window){st.io=new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;},{threshold:.3});st.io.observe(wrap);}else st.vis=true;
-  ppUI();arm();upd();}
+function beforeCar(box,it){if(window.__bep)clearInterval(window.__bep.t);
+  /* expanding panels: every "before" photo visible as a slim panel; hover or tap one to open it wide */
+  const st=window.__bep={on:window.__bep?window.__bep.on:0,hold:false,t:null},n=BEFORE.length;
+  const ep=document.createElement("div");ep.className="bep";ep.setAttribute("role","group");ep.setAttribute("aria-label",tt("survH"));
+  const bs=BEFORE.map(([k,t,sub,ti,subi],i)=>{const b=document.createElement("button");b.type="button";const title=it?ti:t,s2=it?subi:sub;b.setAttribute("aria-label",title+(s2?", "+s2:""));
+    const im=document.createElement("img");im.src=IMG[k].src;im.alt="";im.loading=i<2?"eager":"lazy";im.decoding="async";b.appendChild(im);
+    const c=document.createElement("span");c.className="bep-c";const tb=document.createElement("b");tb.textContent=title;c.appendChild(tb);if(s2){const sp=document.createElement("small");sp.textContent=s2;c.appendChild(sp);}b.appendChild(c);
+    b.addEventListener("mouseenter",()=>set(i));b.addEventListener("focus",()=>set(i));b.addEventListener("click",()=>set(i));ep.appendChild(b);return b;});
+  function set(i){st.on=i;bs.forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i);});}
+  ep.addEventListener("mouseenter",()=>st.hold=true);ep.addEventListener("mouseleave",()=>st.hold=false);
+  ep.addEventListener("focusin",()=>st.hold=true);ep.addEventListener("focusout",()=>st.hold=false);
+  let vis=false;if("IntersectionObserver"in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.3}).observe(ep);else vis=true;
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)st.t=setInterval(()=>{if(!st.hold&&vis&&!document.hidden)set((st.on+1)%n);},3800);
+  box.appendChild(ep);set(st.on);}
 function buildSheets(){$("sheets").textContent="";$("survey").textContent="";const it=LANG==="it";
+  survCard($("survey"),it);
   beforeCar($("survey"),it);
-  SHEETS.forEach(([k,no,t,cls,ti])=>sheetCard($("sheets"),k,`${no}  ${it?ti:t}`,"1:50",cls,SHEETS.map(x=>x[0]),tt("drawings")));
-  SURVEY.forEach(([k,t,sub,ti,subi])=>sheetCard($("survey"),k,it?ti:t,it?subi:sub,"",SURVEY.map(x=>x[0]),tt("survey")));}
+  SHEETS.forEach(([k,no,t,cls,ti])=>sheetCard($("sheets"),k,`${no}  ${it?ti:t}`,"1:50",cls,SHEETS.map(x=>x[0]),tt("drawings")));}
+/* existing street elevation + existing ground floor together in one card */
+function survCard(box,it){const f=document.createElement("figure");f.className="surv2";const g=document.createElement("div");g.className="surv2-g";const list=SURVEY.map(x=>x[0]);
+  SURVEY.forEach(([k,t,sub,ti,subi],i)=>{const c=document.createElement("div");c.className="sv";const b=document.createElement("button");const title=it?ti:t;b.setAttribute("aria-label",tt("openFull",{t:title}));
+    const im=document.createElement("img");im.src=DRAW[k].src;im.alt=title;im.loading="lazy";b.appendChild(im);b.onclick=()=>openLB(list,i,tt("survey"),true);
+    const l=document.createElement("p");l.className="sv-l";const tb=document.createElement("b");tb.textContent=title;l.appendChild(tb);if(sub){const sp=document.createElement("span");sp.textContent=it?subi:sub;l.appendChild(sp);}
+    c.append(b,l);g.appendChild(c);});
+  f.appendChild(g);box.appendChild(f);}
 buildSheets();
 /* ---- pages ---- */
 function route(){const h=location.hash.slice(1);const pg=h==="project"||h==="yours"?h:"house";const proj=pg!=="house";
@@ -872,7 +918,7 @@ const GAL=[{"src": "assets/photos/gallery-01.jpg", "en": "The stone facade with 
     fg.onload=()=>{if(fg.naturalHeight>fg.naturalWidth*1.05&&!d.querySelector(".bg")){const bg=new Image();bg.className="bg";bg.alt="";bg.src=g.src;d.insertBefore(bg,fg);fg.classList.add("port");}};
     d.appendChild(fg);box.insertBefore(d,bars);const bar=document.createElement("i");bar.appendChild(document.createElement("b"));bars.appendChild(bar);return d;});
   let i=0,t0=performance.now(),el=0,on=!reduce,held=false,vis=false,prev=null,pressT=0;
-  function lang(){const g=SG[i];$("sto-t").textContent=LANG==="it"?g.it:g.en;$("sto-n").textContent=String(i+1).padStart(2,"0")+" / "+String(n).padStart(2,"0");
+  function lang(){const g=SG[i];$("sto-t").textContent=LANG==="it"?g.it:g.en;{const sn=$("sto-n");sn.textContent=String(i+1).padStart(2,"0");const of=document.createElement("em");of.textContent="/ "+String(n).padStart(2,"0");sn.appendChild(of);}
     slides.forEach((d,k)=>{d.querySelector(".fg").alt=LANG==="it"?SG[k].it:SG[k].en;});pp.innerHTML=on?'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>':'<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z"/></svg>';pp.setAttribute("aria-label",tt(on?"pausePh":"playPh"));}
   function show(k){k=(k+n)%n;if(prev)prev.classList.remove("was");const old=slides[i];if(k!==i){old.classList.remove("on");old.classList.add("was");prev=old;}
     i=k;const d=slides[i];d.classList.remove("was");const fg=d.querySelector(".fg");fg.style.animation="none";fg.offsetHeight;fg.style.animation="";d.classList.add("on");
