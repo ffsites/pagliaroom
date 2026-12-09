@@ -12,7 +12,7 @@ Visitors explore the house as an interactive 3D model, open real photos of each 
   - Day / Evening switch. Evening also turns the whole site dark, with fireflies and crickets.
   - Swallows with birdsong in the street view.
   - Record player in the living-room niche: plays the Pagliaroom clip, then a 3½-minute instrumental.
-- **Photo stories**: 11 landscape photos play one at a time at the top of the house page (slow zoom, cross-fade, story bars, 5.5 s each). Tap right for next, left for back, hold to pause.
+- **Photo stories**: 11 landscape photos play one at a time at the top of the house page (slow zoom, cross-fade, 5.5 s each) under a large centred "Pagliaroom" and the tagline, which is sized to the exact width of the name. Tap right for next, left for back, hold to pause.
 - **More views**: the other 11 photos (marked `"d":1` in the `GAL` list in index.html) sit in a card deck next to the map ("Around Pagliaroom"), with the booking form below. Drag or tap the top card to send it to the back. Add or remove `"d":1` to move a photo between the two.
 - **Booking request**:
   - Date picker that only allows dates from today onwards.

@@ -11,7 +11,7 @@
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100;200;300;400;500;600&display=swap">
 <style>
 /* Layout: one quiet column; the house model is the page, rooms open as a photo sheet beside it, booking below */
 :root{
@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 header.top{padding-block:22px 18px}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
-.brand b{font-weight:500;font-size:20px;letter-spacing:.02em}
+.brand b{font-weight:400;font-size:15px;letter-spacing:0;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
@@ -125,6 +125,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .sheet footer{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap}
 
 .rooms{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px 0}
+.rooms>:first-child{margin-left:auto}.rooms>:last-child{margin-right:auto}
 .rooms button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
 .rooms button[aria-current="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 
@@ -149,11 +150,11 @@ section.block{padding-block:72px 0}
 @keyframes stoKB{from{transform:scale(1)}to{transform:scale(1.07)}}
 .sto::before,.sto::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 .sto::before{top:0;height:90px;background:linear-gradient(rgba(0,0,0,.35),transparent)}
-.sto::after{bottom:0;height:55%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.18) 40%,rgba(0,0,0,.6))}
+.sto::after{bottom:0;height:30%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.25))}
 .sto-bars{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:3px;z-index:3}
 .sto-bars i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
 .sto-bars b{display:block;height:100%;width:0;background:#fff}
-.sto-pp{position:absolute;right:14px;top:28px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.sto-pp{position:absolute;right:14px;top:14px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .sto-pp svg{width:12px;height:12px;fill:currentColor}
 .sto-cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:3;color:#fff;font-size:clamp(18px,2.2vw,26px);font-weight:300;line-height:1.25;text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
 .sto-cap small{display:block;font-size:clamp(34px,4.2vw,56px);font-weight:200;line-height:1;letter-spacing:-.01em;margin-bottom:8px;font-variant-numeric:tabular-nums}
@@ -162,7 +163,14 @@ section.block{padding-block:72px 0}
 .dk-txt .dk-t{margin-top:0}
 .sto-cap small em{font-style:normal;font-size:14px;font-weight:400;opacity:.85;margin-left:8px;letter-spacing:.04em}
 .b3d .amh{margin-top:0}
-@media (max-width:640px){.sto{aspect-ratio:4/5;max-height:min(84vh,760px);border-radius:14px}.sto-cap{left:18px;right:18px;bottom:18px}.sto-bars{left:12px;right:12px;top:12px}.sto-pp{right:10px;top:24px}}
+/* big centred name + tagline on the photos; the tagline is set to the exact width of the name */
+#sto{margin-top:24px}
+.sto-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 62% 46% at 50% 52%,rgba(0,0,0,.32),rgba(0,0,0,0) 72%)}
+.sto-brand{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;color:#fff;text-align:center;padding:0 20px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.sto-lock{display:inline-flex;flex-direction:column;align-items:center}
+.sto-lock h1{flex:none;margin:0;font-weight:100;font-size:clamp(46px,8.8vw,123px);letter-spacing:-.02em;line-height:1;color:#fff}
+.sto-lock p{flex:none;margin:clamp(6px,1vw,13px) 0 0;font-weight:200;font-size:24px;line-height:1.2;white-space:nowrap;color:#fff}
+@media (max-width:640px){.sto{aspect-ratio:4/5;max-height:min(84vh,760px);border-radius:14px}.sto-cap{left:18px;right:18px;bottom:18px}.sto-pp{right:10px;top:10px}}
 @media (prefers-reduced-motion:reduce){.sto-s{transition:none}.sto-s.on .fg{animation:none}}
 .car-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .car-track::-webkit-scrollbar{display:none}
@@ -210,7 +218,10 @@ footer.foot .ig svg{width:20px;height:20px}
 .facts div{padding:18px 18px 0 0;min-width:0}
 .facts b{display:block;font-weight:300;font-size:30px;letter-spacing:-.01em;line-height:1.15}
 .facts span{color:var(--muted);font-size:14px}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;margin-bottom:32px}
+.lead{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:16px 40px;margin-bottom:44px;align-items:start}
+.lead p{max-width:none}
+.lead p,.lead .leadtxt{padding-top:7px}
+#house>section.block:first-of-type{padding-top:52px}
 .lead h2{font-weight:300;font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
 .lead p{margin:0;color:var(--muted);max-width:62ch}
 
@@ -395,7 +406,21 @@ footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 .book-top .deck{padding-top:22px;align-items:stretch}
 #around{padding-bottom:0}
 /* both rows share one grid: same columns, same 32px gaps */
-#book{padding-top:32px}
+#book{padding-top:72px}
+#book .book-top{align-items:start}
+/* row 1: the form is exactly as tall as "More views"; its message box takes the extra height */
+#book .book-top>#req,#book .book-top>.deck{align-self:stretch}
+#book #req{display:flex;flex-direction:column;gap:14px}
+#book #req label[for="msg"]{flex:1;grid-template-rows:auto 1fr}
+#book #msg{height:100%;min-height:84px;resize:none}
+/* "Stay in our Pagliaroom…": words light up one by one as you scroll past */
+.stay{grid-column:1/-1;padding:clamp(32px,5vw,64px) 0;text-align:center}
+.stay-t{margin:0 auto;max-width:980px;font-weight:200;font-size:clamp(26px,3.6vw,48px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance;color:var(--ink)}
+.stay-t .w{color:var(--line);transition:color .35s ease}
+.stay-t .w.on{color:var(--ink)}
+.stay-t .w.key{font-style:italic;font-weight:300}
+@media (prefers-reduced-motion:reduce){.stay-t .w{color:var(--ink);transition:none}}
+
 .ybook{margin-top:48px}
 .ybook .ycontact{margin-top:0;max-width:none;align-self:stretch;display:flex;flex-direction:column;gap:14px}
 .ybook .ycontact label[for="ymsg"]{flex:1;grid-template-rows:auto 1fr}
@@ -506,30 +531,25 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
   header.top .wrap{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"brand lang book" "links links links";column-gap:8px;row-gap:6px}
   .navl{display:contents}
   .brand{grid-area:brand}
-  .lang{grid-area:lang}
+  .lang{grid-area:brand;justify-self:start}
   .navl .btn{grid-area:book;padding:8px 14px;font-size:14px}
   .navl .links{grid-area:links;gap:20px;border-top:1px solid var(--line);padding-top:4px}
   .navl a.t{font-size:14px}
-  .brand b{font-size:18px}
+  .brand b{font-size:14px}
 }
 </style>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#house"><b>Pagliaroom</b></a>
-  <nav class="navl" aria-label="Pages"><span class="links"><a class="t" href="#house" data-page="house" data-i18n="navHouse">The house</a><a class="t" href="#project" data-page="project" data-i18n="navProject">The project</a><a class="t" href="#yours" data-page="yours" data-i18n="navYours">Your Pagliaroom</a></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div><a class="btn" href="#book" data-i18n="book">Book a stay</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div>
+  <nav class="navl" aria-label="Pages"><span class="links"><a class="t" href="#house" data-page="house" data-i18n="navHouse">The house</a><a class="t" href="#project" data-page="project" data-i18n="navProject">The project</a><a class="t" href="#yours" data-page="yours" data-i18n="navYours">Your Pagliaroom</a></span><a class="btn" href="#book" data-i18n="book">Book a stay</a></nav>
 </div></header>
 
 <main id="house">
   <div class="wrap">
-    <div class="intro">
-      <h1 data-i18n="heroH">A dreamy refuge in rural Sicily</h1>
-      <p data-i18n="heroP2">Stay in our Pagliaroom and immerse yourself in the local flavours, traditions, and timeless landscapes of Santo Stefano Quisquina.</p>
-    </div>
-
     <div class="sto" id="sto" role="region" aria-roledescription="carousel" aria-label="Photos of Pagliaroom" data-i18n-aria="carA" tabindex="0">
-      <div class="sto-bars" id="sto-bars" aria-hidden="true"></div>
+      <div class="sto-veil" id="sto-veil"></div>
       <button class="sto-pp" id="sto-pp" type="button"></button>
-      <div class="sto-cap" id="sto-cap"><small id="sto-n"></small><span id="sto-t"></span></div>
+      <div class="sto-brand"><div class="sto-lock"><h1 id="sto-h">Pagliaroom</h1><p id="sto-tag" data-i18n="heroH">A dreamy refuge in rural Sicily</p></div></div>
     </div>
   </div>
 
@@ -542,24 +562,8 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
     <ul class="amen"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.2" r=".9" fill="currentColor"/></svg><span data-i18n="a1">Wi-Fi</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5zM2 11h2M20 11h2M9 6.5c0-1.2 1-1.4 1-2.6M13 6.5c0-1.2 1-1.4 1-2.6"/></svg><span data-i18n="a2">Fully equipped kitchen (stove, fridge, oven, utensils)</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-9M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12.2" r="1.7"/></svg><span data-i18n="a3">Bed linen and towels</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h5v11H5zM6.5 9V6.5h2V9M7.5 4.5v2"/><path d="M14 6.5h3.5a3 3 0 0 1 0 6H14zM14 9.5h-1.5M15.5 12.5l-1 7h2.5l.8-6.6"/></svg><span data-i18n="a8">Shower gel and hairdryer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></svg><span data-i18n="a4">Air Conditioner/Heating</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5M5 9v11h14V9M9.5 20v-6h5v6M9.5 17h5"/><path d="M10 8.5h4" /></svg><span data-i18n="a5">Natural light with a skywindow and traditional stable door</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="3.5"/><path d="M10 16.5V8h3.2a2.6 2.6 0 0 1 0 5.2H10"/></svg><span data-i18n="a6">Free parking on the street</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h17l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3zM8 10l3-6M16 10l-3-6M9 13.5v3.5M12 13.5v3.5M15 13.5v3.5"/></svg><span data-i18n="a7">Local welcome products (on request)</span></li></ul>
   </div></section>
 
-  <section class="block" id="around"><div class="wrap">
-    <div class="book book-top">
-      <section class="mapcard" aria-labelledby="map-h">
-        <header class="mh"><h3 id="map-h" data-i18n="mapH">Around Pagliaroom</h3></header>
-        <div class="mapbox"><svg id="map" role="img" aria-label="Map of Pagliaroom's surroundings with nearby places"></svg></div>
-        <div class="poi" id="poi"></div>
-        <p class="mapnote" data-i18n="mapNote">Pagliaroom's circle shows the area, not the exact address. Distances are straight-line from the house.</p>
-      </section>
-      <section class="cal deck" aria-labelledby="dk-h">
-        <h3 id="dk-h" data-i18n="dkH">More views</h3>
-        <div class="dk-stage" id="dk" role="group" aria-roledescription="carousel" aria-labelledby="dk-h"></div>
-        <div class="dk-txt"><div class="dk-n"><span id="dk-n">01</span><small id="dk-of"></small></div><p class="dk-t" id="dk-t" aria-live="polite"></p><p class="dk-hint" data-i18n="dkHint">Drag the photo sideways, or tap it.</p><button class="btn ghost" id="dk-next" type="button"><span data-i18n="nextPh">Next photo</span> →</button></div>
-      </section>
-    </div>
-  </div></section>
-
   <section class="block" id="book"><div class="wrap">
-    <div class="book">
+    <div class="book book-top">
       <form class="req" id="req" novalidate aria-labelledby="req-h">
         <div class="fh"><h3 id="req-h" data-i18n="reqH">Request your dates</h3><p id="book-p" data-i18n="reqP">The host confirms availability and the price before anything is booked.</p></div>
         <div class="row">
@@ -582,6 +586,12 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
           <p class="note" id="mail-alt"></p>
         </div>
       </form>
+      <section class="cal deck" aria-labelledby="dk-h">
+        <h3 id="dk-h" data-i18n="dkH">More views</h3>
+        <div class="dk-stage" id="dk" role="group" aria-roledescription="carousel" aria-labelledby="dk-h"></div>
+        <div class="dk-txt"><div class="dk-n"><span id="dk-n">01</span><small id="dk-of"></small></div><p class="dk-t" id="dk-t" aria-live="polite"></p><p class="dk-hint" data-i18n="dkHint">Drag the photo sideways, or tap it.</p><button class="btn ghost" id="dk-next" type="button"><span data-i18n="nextPh">Next photo</span> →</button></div>
+      </section>
+    <div class="stay" id="stay"><p class="stay-t" id="stay-t" data-i18n="heroP2">Stay in our Pagliaroom and immerse yourself in the local flavours, traditions, and timeless landscapes of Santo Stefano Quisquina.</p></div>
       <div class="col">
       <aside class="cal">
         <h3 data-i18n="gtk">Good to know</h3>
@@ -599,6 +609,12 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
         <div class="gbc-b"><button class="btn" id="gbc-sign" type="button" data-i18n="gbSend">Sign the book</button><button class="btn ghost" id="gbc-read" type="button" data-i18n="gbRead">Read the book</button></div>
       </section>
       </div>
+      <section class="mapcard" aria-labelledby="map-h">
+        <header class="mh"><h3 id="map-h" data-i18n="mapH">Around Pagliaroom</h3></header>
+        <div class="mapbox"><svg id="map" role="img" aria-label="Map of Pagliaroom's surroundings with nearby places"></svg></div>
+        <div class="poi" id="poi"></div>
+        <p class="mapnote" data-i18n="mapNote">Pagliaroom's circle shows the area, not the exact address. Distances are straight-line from the house.</p>
+      </section>
     </div>
   </div></section>
 
@@ -643,7 +659,6 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
     <div><b data-i18n="pf4b">0.62 m</b><span data-i18n="pf4">stone walls</span></div>
   </div>
   <div class="sheets" id="sheets"></div>
-  <p class="note" style="margin-top:24px" data-i18n="survNote">Drawings redrawn from the measured survey at 1:50, dimensions in metres. Some levels are scaled from the drawings or assumed.</p>
   <div class="credits">
     <p><span data-i18n="cr1">Project and renovation with the guidance and support of</span> <a href="https://www.architettodanieletraina.it/" target="_blank" rel="noopener">Studio Architetto Daniele Traina ↗</a></p>
     <p><span data-i18n="cr2">Kitchen ideation by interior designer</span> <b>Kaja Mesaric</b></p>
@@ -847,7 +862,7 @@ const BEFORE=[["before6","The street front","before the works","Il fronte su str
 function beforeCar(box,it){if(window.__bep)clearInterval(window.__bep.t);
   /* expanding panels across the full width: "before" photos and the two existing drawings */
   const B=Object.fromEntries(BEFORE.map(x=>[x[0],x])),S=Object.fromEntries(SURVEY.map(x=>[x[0],x]));
-  const ORDER=["before1","before6","before7","before2","before3","before4","before8","before5","S2","S1"];
+  const ORDER=["before6","before7","before2","before3","before4","before8","before5","S2","S1"];
   const items=ORDER.filter(k=>B[k]||S[k]).map(k=>B[k]?{src:IMG[k].src,x:B[k],draw:false}:{src:DRAW[k].src,x:S[k],draw:true});
   const st=window.__bep={on:window.__bep&&window.__bep.on<items.length?window.__bep.on:0,hold:false,t:null},n=items.length;
   const ep=document.createElement("div");ep.className="bep";ep.setAttribute("role","group");ep.setAttribute("aria-label",tt("survH"));
@@ -952,20 +967,24 @@ showPoi(null);
 /* ---- photo carousel ---- */
 const GAL=[{"src": "assets/photos/gallery-01.jpg", "en": "The stone facade with open shutters, the bistro table and the stable door", "it": "La facciata in pietra con le persiane aperte, il tavolino e la porta"}, {"src": "assets/photos/gallery-02.jpg", "en": "The front door and the iron ring set in the stone wall", "it": "La porta d’ingresso e l’anello di ferro nel muro in pietra", "p": 1, "d": 1}, {"src": "assets/photos/gallery-03.jpg", "en": "The iron house number on the stone", "it": "Il numero civico in ferro sulla pietra", "d": 1}, {"src": "assets/photos/gallery-04.jpg", "en": "A block of local stone as the first step of the mint-green spiral stair", "it": "Un blocco di pietra locale come primo gradino della scala a chiocciola", "d": 1}, {"src": "assets/photos/gallery-05.jpg", "en": "The oak kitchen island with its hob and two steel stools", "it": "L’isola in rovere con il piano cottura e due sgabelli in acciaio", "d": 1}, {"src": "assets/photos/gallery-06.jpg", "en": "Looking in from the front door: the spiral stair and the kitchen", "it": "Dalla porta d’ingresso: la scala a chiocciola e la cucina", "p": 1, "d": 1}, {"src": "assets/photos/gallery-07.jpg", "en": "The kitchen, the stone wall and the spiral stair", "it": "La cucina, il muro in pietra e la scala a chiocciola"}, {"src": "assets/photos/gallery-08.jpg", "en": "The spiral stair, dried grasses and the inner wooden door", "it": "La scala a chiocciola, le erbe secche e la porta interna in legno"}, {"src": "assets/photos/gallery-09.jpg", "en": "The timber roof and the skylight above the double-height space", "it": "Il tetto in legno e il lucernario sopra la doppia altezza", "p": 1, "d": 1}, {"src": "assets/photos/gallery-10.jpg", "en": "The stone facade at dusk, lit from within", "it": "La facciata in pietra al tramonto, illuminata dall’interno"}, {"src": "assets/photos/gallery-11.jpg", "en": "The kitchen corner: sink, oak shelf and hanging glasses", "it": "L’angolo cucina: lavello, mensola in legno e calici appesi", "p": 1, "d": 1}, {"src": "assets/photos/gallery-12.jpg", "en": "The bathroom: backlit oval mirror and fluted glass shower", "it": "Il bagno: specchio ovale retroilluminato e doccia in vetro cannettato"}, {"src": "assets/photos/gallery-13.jpg", "en": "The spiral stair seen from the loft", "it": "La scala a chiocciola vista dal soppalco"}, {"src": "assets/photos/gallery-14.jpg", "en": "The sliding bathroom door and the sofa against the stone wall", "it": "La porta scorrevole del bagno e il divano contro il muro in pietra"}, {"src": "assets/photos/gallery-15.jpg", "en": "The kitchen seen through the front door at dusk", "it": "La cucina vista dalla porta d’ingresso al tramonto"}, {"src": "assets/photos/gallery-16.jpg", "en": "The bathroom basin, mirror and shower", "it": "Il lavabo, lo specchio e la doccia del bagno", "p": 1, "d": 1}, {"src": "assets/photos/gallery-17.jpg", "en": "The kitchen under the loft and the spiral stair", "it": "La cucina sotto il soppalco e la scala a chiocciola", "p": 1, "d": 1}, {"src": "assets/photos/gallery-18.jpg", "en": "An oak drawer of the island, with lemon and parsley", "it": "Un cassetto in legno dell’isola, con limone e prezzemolo", "p": 1, "d": 1}, {"src": "assets/photos/gallery-19.jpg", "en": "The island, the stone niche with shelves and the kitchen counter", "it": "L’isola, la nicchia in pietra con le mensole e il piano cucina"}, {"src": "assets/photos/gallery-20.jpg", "en": "The bathroom window from the street at dusk", "it": "La finestra del bagno dalla strada al tramonto", "p": 1, "d": 1}, {"src": "assets/photos/gallery-21.jpg", "en": "A bottle and two glasses on the island", "it": "Una bottiglia e due calici sull’isola"}, {"src": "assets/photos/gallery-22.jpg", "en": "The kitchen island and the spiral stair", "it": "L’isola della cucina e la scala a chiocciola"}];
 /* stories gallery: one photo at a time, slow zoom, cross-fade, story bars; tap right = next, left = back, hold = pause */
-(function(){const SG=GAL.filter(g=>!g.d),box=$("sto"),bars=$("sto-bars"),pp=$("sto-pp"),n=SG.length,D=5500;
+(function(){const SG=GAL.filter(g=>!g.d),box=$("sto"),pp=$("sto-pp"),veil=$("sto-veil"),n=SG.length,D=5500;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slides=SG.map((g,i)=>{const d=document.createElement("div");d.className="sto-s";const fg=new Image();fg.className="fg";fg.decoding="async";fg.loading=i<2?"eager":"lazy";fg.src=g.src;
     fg.onload=()=>{if(fg.naturalHeight>fg.naturalWidth*1.05&&!d.querySelector(".bg")){const bg=new Image();bg.className="bg";bg.alt="";bg.src=g.src;d.insertBefore(bg,fg);fg.classList.add("port");}};
-    d.appendChild(fg);box.insertBefore(d,bars);const bar=document.createElement("i");bar.appendChild(document.createElement("b"));bars.appendChild(bar);return d;});
+    d.appendChild(fg);box.insertBefore(d,veil);return d;});
   let i=0,t0=performance.now(),el=0,on=!reduce,held=false,vis=false,prev=null,pressT=0;
-  function lang(){const g=SG[i];$("sto-t").textContent=LANG==="it"?g.it:g.en;{const sn=$("sto-n");sn.textContent=String(i+1).padStart(2,"0");const of=document.createElement("em");of.textContent="/ "+String(n).padStart(2,"0");sn.appendChild(of);}
+  function fit(){const h=$("sto-h"),t=$("sto-tag");t.style.fontSize="24px";t.style.letterSpacing="0px";const tw=h.getBoundingClientRect().width;if(!tw)return;
+    for(let k=0;k<3;k++){const w=t.getBoundingClientRect().width;if(!w)return;t.style.fontSize=(parseFloat(t.style.fontSize)*tw/w)+"px";}
+    const w=t.getBoundingClientRect().width,c=t.textContent.length;if(w&&c>1)t.style.letterSpacing=((tw-w)/(c-1))+"px";}
+  addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  function lang(){fit();
     slides.forEach((d,k)=>{d.querySelector(".fg").alt=LANG==="it"?SG[k].it:SG[k].en;});pp.innerHTML=on?'<svg viewBox="0 0 12 12"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg>':'<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z"/></svg>';pp.setAttribute("aria-label",tt(on?"pausePh":"playPh"));}
   function show(k){k=(k+n)%n;if(prev)prev.classList.remove("was");const old=slides[i];if(k!==i){old.classList.remove("on");old.classList.add("was");prev=old;}
     i=k;const d=slides[i];d.classList.remove("was");const fg=d.querySelector(".fg");fg.style.animation="none";fg.offsetHeight;fg.style.animation="";d.classList.add("on");
     const nx=slides[(i+1)%n].querySelector(".fg");nx.loading="eager";
-    [...bars.children].forEach((b,j)=>b.firstChild.style.width=j<i?"100%":"0");el=0;t0=performance.now();lang();}
+    el=0;t0=performance.now();lang();}
   function running(){return on&&!held&&vis&&!document.hidden;}
-  (function loop(now){if(running()){el+=now-t0;const f=Math.min(1,el/D);bars.children[i].firstChild.style.width=f*100+"%";if(f>=1)show(i+1);}t0=now;
+  (function loop(now){if(running()){el+=now-t0;if(el>=D)show(i+1);}t0=now;
     slides[i].querySelector(".fg").style.animationPlayState=running()||!on?"running":"paused";requestAnimationFrame(loop);})(performance.now());
   pp.onclick=e=>{e.stopPropagation();on=!on;lang();};
   box.addEventListener("pointerdown",e=>{if(e.target===pp)return;pressT=performance.now();held=true;});
@@ -1005,6 +1024,14 @@ const YP=[{"src": "assets/photos/works-01.jpg", "en": "The new front door, seen 
   st.addEventListener("pointerup",()=>{if(sx==null)return;cur.style.transition="";sx=null;if(Math.abs(dx)>70)next(Math.sign(dx));else if(Math.abs(dx)<6)next(1);else lay();});
   st.addEventListener("pointercancel",()=>{if(sx==null)return;cur.style.transition="";sx=null;lay();});
   window.ydLang=lang;lay();})();
+/* "Stay in our Pagliaroom…": split into words; they light up as the line scrolls through the screen */
+(function(){const el=$("stay-t");if(!el)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let ws=[];
+  const KEY=/^(flavours|traditions|landscapes|sapori|tradizioni|paesaggi)[,.]?$/i;
+  function split(){const words=el.textContent.trim().split(/\s+/);el.textContent="";ws=words.map((w,i)=>{const sp=document.createElement("span");sp.className="w"+(KEY.test(w)?" key":"");sp.textContent=w;el.appendChild(sp);if(i<words.length-1)el.appendChild(document.createTextNode(" "));return sp;});upd();}
+  function upd(){if(!ws.length)return;if(reduce){ws.forEach(w=>w.classList.add("on"));return;}const r=el.getBoundingClientRect(),vh=innerHeight;
+    const pr=Math.min(1,Math.max(0,(vh*.9-r.top)/(r.height+vh*.4)));const k=Math.round(pr*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<k));}
+  addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});addEventListener("resize",upd);
+  window.stayLang=split;split();})();
 /* ---- guestbook: approved messages are public; new ones wait for the host ----
    On claude.ai: reviews live in the page's shared store ("reviews", host writes),
    members' messages wait in "submissions/<their id>", and everyone else sends by email.
@@ -1620,7 +1647,7 @@ function applyLang(l){LANG=l;try{localStorage.setItem("pagliaroom-lang",l);}catc
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>{e.placeholder=tt(e.dataset.i18nPh);});
   document.querySelectorAll("[data-i18n-aria]").forEach(e=>{e.setAttribute("aria-label",tt(e.dataset.i18nAria));});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  buildRooms();buildSheets();drawMap();showPoi(poiId);upd();if(window.carLang)carLang();if(window.gbLang)gbLang();if(window.dkLang)dkLang();if(window.ydLang)ydLang();
+  buildRooms();buildSheets();drawMap();showPoi(poiId);upd();if(window.carLang)carLang();if(window.gbLang)gbLang();if(window.dkLang)dkLang();if(window.ydLang)ydLang();if(window.stayLang)stayLang();
   if(cur)openArea(cur.id,true);else if(tour.on)tourCaption();else{$("hint").textContent=tt("hint");setBase(base);}
   if(model&&model.relabel)model.relabel();tourChip();
   if(!$("done").hidden)$("req").requestSubmit();}
