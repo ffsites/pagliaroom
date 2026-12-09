@@ -75,7 +75,7 @@ No licence file is included, so by default all rights are reserved. Add a `LICEN
 
 ## Guestbook
 
-The book on the niche shelf (and the "Guestbook" link in the footer) opens the guestbook.
+The book on the niche shelf, the "Guestbook" card under "Good to know" (which previews the two newest messages) and the "Guestbook" link in the footer all open the guestbook.
 
 - Published messages are read from `assets/reviews.json`. It starts empty. To publish a message a guest sent you, add an entry like this:
 
@@ -88,3 +88,5 @@ The book on the niche shelf (and the "Guestbook" link in the footer) opens the g
   `from`, `stay` (YYYY-MM) and `rating` (1-5) are optional. The newest `at` date shows first.
 - A static site can't store data, so "Sign the book" opens the guest's email app with the message addressed to `HOST.contact` (info@pagliaroom.com). You read it and add it to the file.
 - If you later want guests to post without email, connect a form service or a small database (for example Formspree, Netlify Forms or Supabase), and keep an approval step so spam and abuse never go live.
+
+- **From the works**: on the "Your Pagliaroom" page, a card deck of 8 photos from the renovation (assets/photos/works-01..08.jpg, captions in the `YP` list in index.html) sits next to "Tell us about your project".
