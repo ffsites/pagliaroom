@@ -1,0 +1,17 @@
+# PAGLIAROOM - AVAILABILITY
+#
+# Every day that is NOT listed here shows as available (green) on the website.
+# Add one line for each booking: check-in date "to" check-out date, written as YEAR-MONTH-DAY.
+# The nights of the stay turn red; the check-out day stays green, so new guests can arrive that day.
+#
+# Examples:
+#   2027-03-12 to 2027-03-16      guests arrive 12 March and leave 16 March (12, 13, 14, 15 are red)
+#   2027-04-02                    a single night (2 April is red)
+#
+# Optional: every day after this date shows as booked (for example when the season is closed).
+# Remove the # at the start of the line to use it.
+# open-until: 2027-10-31
+#
+# Lines starting with # are notes and are ignored.
+# Bookings:
+

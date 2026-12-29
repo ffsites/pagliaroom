@@ -1,92 +1,61 @@
 # Pagliaroom
 
-Website for **Pagliaroom**, a Sicilian barn for a dreamy retreat in Santo Stefano Quisquina (AG), Sicily.
-
-Visitors explore the house as an interactive 3D model, open real photos of each room, see what is nearby on a map, and send a booking request by email.
-
-## What's on the site
-
-- **The house**: 3D model of the house (three.js), opening on the street view.
-  - Guided tour (button): in through the front door, through each room with its photos, and out through the skylight onto the roof.
-  - "See inside" cutaway view.
-  - Day / Evening switch. Evening also turns the whole site dark, with fireflies and crickets.
-  - Swallows with birdsong in the street view.
-  - Record player in the living-room niche: plays the Pagliaroom clip, then a 3½-minute instrumental.
-- **Photo stories**: 11 landscape photos play one at a time at the top of the house page (slow zoom, cross-fade, 5.5 s each) under a large centred "Pagliaroom" and the tagline, which is sized to the exact width of the name. Tap right for next, left for back, hold to pause.
-- **More views**: the other 11 photos (marked `"d":1` in the `GAL` list in index.html) sit in a card deck next to the map ("Around Pagliaroom"), with the booking form below. Drag or tap the top card to send it to the back. Add or remove `"d":1` to move a photo between the two.
-- **Booking request**:
-  - Date picker that only allows dates from today onwards.
-  - Prepares an email to `info@pagliaroom.com` with the guest's details.
-- **Around Pagliaroom**: minimal map from OpenStreetMap data with five nearby places, their descriptions and distances. It shows only the area of the house, never the exact address.
-- **The project**: before-the-renovation photo and survey, architect drawings, and credits.
-- **Your Pagliaroom**: guidance and project management for people who want their own little house in Sicily, with an enquiry form that prepares an email.
-- **English / Italian**: the site opens in Italian for Italian browsers and remembers the visitor's choice.
+Website of Pagliaroom, a renovated stone "pagliarola" for two guests in Santo Stefano Quisquina, Sicily. It's a single static page in English and Italian with booking requests by email, a 3D model of the house, a guestbook and the project story.
 
 ## Files
 
-```
-index.html              the whole site (HTML, CSS, JavaScript, 3D model, map data)
-assets/photos/          room and facade photos (EXIF metadata removed)
-assets/drawings/        A-01…A-05 drawings (SVG) and survey drawings (PNG)
-assets/audio/           pagliaroom-clip.mp3, paglia-groove.mp3
-.nojekyll               tells GitHub Pages to serve files as they are
-```
+- `index.html`: the whole site (styles and scripts inline)
+- `assets/photos/`: photos, drawings and the Pagliaroom logo
+- `assets/audio/`: the record-player music used in the 3D model
+- `assets/availability.txt`: booked dates for the availability calendar
+- `assets/reviews.json`: approved guestbook messages (an empty list for now)
 
-External libraries are loaded from a CDN: three.js r128 and OrbitControls (jsDelivr). Fonts come from Google Fonts (Hanken Grotesk).
+## Publish on GitHub Pages
 
-## Publish with GitHub Pages
+1. Create a repository and upload these files, keeping the folder structure.
+2. In the repository, go to Settings > Pages, choose "Deploy from a branch", then select the `main` branch and `/ (root)`.
+3. The site appears at `https://<your-user>.github.io/<repository>/`.
 
-1. Create a repository, e.g. `pagliaroom`, and upload the contents of this folder to its root.
-2. Open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site appears at `https://<your-user>.github.io/pagliaroom/` after a minute or two.
-4. Optional custom domain, e.g. `www.pagliaroom.com`: add it under **Settings → Pages → Custom domain**, then point a DNS `CNAME` record to `<your-user>.github.io`.
+## Preview on your computer
 
-## Run it locally
+Use a small local server instead of double-clicking `index.html`, because browsers block the 3D textures and the music from `file://` pages:
 
-The music is loaded with `fetch`, which browsers block for pages opened straight from disk (`file://`). Serve the folder instead:
-
-```
-python3 -m http.server 8000
-```
+    python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Things to edit
-
-Search `index.html` for `const HOST=`:
-
-```js
-const HOST={pricePerNight:null,currency:"€",contact:"info@pagliaroom.com",location:null};
-```
-
-- `pricePerNight`: a number, e.g. `85`. The booking box then shows the price per night and the total for the stay.
-- `contact`: the address booking requests are sent to.
-- `location`: an optional line for the "Good to know" box.
-
-## Credits and licences
-
-- **Map data**: © OpenStreetMap contributors, available under the Open Database Licence (ODbL), https://www.openstreetmap.org/copyright. The credit line on the map must stay.
-- **three.js**: MIT licence.
-- **Photos, drawings, the Pagliaroom clip**: © Pagliaroom. All rights reserved unless stated otherwise.
-- **"Paglia groove"** (`paglia-groove.mp3`): an original instrumental composed and synthesised for this site.
-- **Place descriptions**: written from the FAI "Luoghi del Cuore" pages and the Comune's information.
-
-No licence file is included, so by default all rights are reserved. Add a `LICENSE` file if you want others to reuse the code.
-
 ## Guestbook
 
-The book on the niche shelf, the "Guestbook" card under "Good to know" (which previews the two newest messages) and the "Guestbook" link in the footer all open the guestbook.
+On GitHub Pages, new guestbook messages are sent to info@pagliaroom.com by email. To publish an approved message, add it to `assets/reviews.json`:
 
-- Published messages are read from `assets/reviews.json`. It starts empty. To publish a message a guest sent you, add an entry like this:
+    [
+      {"name": "Anna", "from": "Milano", "stay": "2027-05", "rating": 5,
+       "message": "…", "at": "2027-05-20T10:00:00Z"}
+    ]
 
-```json
-[
-  {"name": "Anna", "from": "Milan", "stay": "2027-06", "rating": 5, "message": "Thank you for a wonderful week.", "at": "2027-06-20"}
-]
-```
+`from`, `stay` (YYYY-MM) and `rating` (1 to 5) are optional.
 
-  `from`, `stay` (YYYY-MM) and `rating` (1-5) are optional. The newest `at` date shows first.
-- A static site can't store data, so "Sign the book" opens the guest's email app with the message addressed to `HOST.contact` (info@pagliaroom.com). You read it and add it to the file.
-- If you later want guests to post without email, connect a form service or a small database (for example Formspree, Netlify Forms or Supabase), and keep an approval step so spam and abuse never go live.
+## Availability calendar (update it in 1 minute)
 
-- **From the works**: on the "Your Pagliaroom" page, a card deck of 8 photos from the renovation (assets/photos/works-01..08.jpg, captions in the `YP` list in index.html) sits next to "Tell us about your project".
+The "Check availability" calendar shows free days in green and booked nights in red. It reads `assets/availability.txt`.
+
+To add a booking from your computer or phone:
+
+1. On github.com, open your repository and click `assets` > `availability.txt`.
+2. Click the pencil icon (Edit this file).
+3. At the bottom, add one line for the stay: check-in date `to` check-out date, for example `2027-03-12 to 2027-03-16`. For a single night, write only the date: `2027-04-02`.
+4. Click "Commit changes".
+
+The website updates within a minute or two (GitHub Pages can cache files for up to about 10 minutes). To free dates again, delete the line. Optional: `open-until: 2027-10-31` shows every later day as booked.
+
+## Booking
+
+Requests are prepared in the guest's own email app and sent to info@pagliaroom.com. Guests pick their dates on the availability calendar: only free nights, from today onwards, with a minimum stay of 2 nights. To change the contact address, the price per night or the minimum stay, edit `HOST` and `MIN_N` in `index.html`.
+
+## Guest guide
+
+The footer links to a guest guide (`#guide`) that opens with the password `paglia`. Fill in the details (host phone, Wi-Fi, where things are, rubbish collection days) in the `GUIDE` list in `index.html`; empty values show "to be added". This is a light lock: the guide's text can still be read in the page source.
+
+## External services
+
+three.js (3D model) loads from cdn.jsdelivr.net and fonts from Google Fonts.
