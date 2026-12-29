@@ -1,1 +1,4 @@
-[test]
+[
+  {"name": "Axel & Roos", "from": "Amsterdam", "stay": "2026-05", "rating": 5,
+   "message": "It was such a lovely stay, very welcoming town with genuine people and an Airbnb that has authentic style mixed with modern comfort🍋🍊", "at": "2027-05-20T10:00:00Z"}
+]
