@@ -7,6 +7,7 @@ Website of Pagliaroom, a renovated stone "pagliarola" for two guests in Santo St
 - `index.html`: the whole site (styles and scripts inline)
 - `assets/photos/`: photos, drawings and the Pagliaroom logo
 - `assets/audio/`: the record-player music used in the 3D model
+- `assets/guide.txt`: the Good to know list and the guest guide
 - `assets/availability.txt`: booked dates for the availability calendar
 - `assets/reviews.json`: approved guestbook messages (an empty list for now)
 
@@ -52,9 +53,18 @@ The website updates within a minute or two (GitHub Pages can cache files for up 
 
 Requests are prepared in the guest's own email app and sent to info@pagliaroom.com. Guests pick their dates on the availability calendar: only free nights, from today onwards, with a minimum stay of 2 nights. To change the contact address, the price per night or the minimum stay, edit `HOST` and `MIN_N` in `index.html`.
 
-## Guest guide
+## Good to know and guest guide (edit `assets/guide.txt`)
 
-The footer links to a guest guide (`#guide`) that opens with the password `paglia`. Fill in the details (host phone, Wi-Fi, where things are, rubbish collection days) in the `GUIDE` list in `index.html`; empty values show "to be added". This is a light lock: the guide's text can still be read in the page source.
+Both the "Good to know" box and the password-protected guest guide (`#guide`, password `paglia`) are written in one plain text file, `assets/guide.txt`. To change or add information:
+
+1. On github.com, open `assets` > `guide.txt` and click the pencil icon.
+2. Edit the lines. The rules are written at the top of the file, for example:
+   - `Check-in | Check-in = From 15:00 | Dalle 15:00` (label, then value; English first, then Italian after `|`)
+   - `Your host | Il vostro host = +39 333 1234567` (phone numbers become tap-to-call links)
+   - `- text EN | text IT` for a bullet, `> text EN | text IT` for a highlighted note, `## Title EN | Title IT` for a new card
+3. Click "Commit changes". The site updates within a few minutes.
+
+Important: `guide.txt` can be opened by anyone who knows its address, so don't put secrets in it (for example the Wi-Fi password or a key-box code).
 
 ## External services
 

@@ -1,0 +1,85 @@
+# PAGLIAROOM - GOOD TO KNOW AND GUEST GUIDE
+#
+# Edit this file on GitHub (pencil icon), then click "Commit changes".
+# The website updates within a few minutes.
+#
+# IMPORTANT: anyone who knows this file's address can open it, even though the
+# guide needs a password on the website. Don't write secrets here (for example
+# a Wi-Fi password or a key-box code): give those to guests directly.
+#
+# HOW TO WRITE IT
+#   === GOOD TO KNOW ===      the list in the "Good to know" box (booking section)
+#   === GUEST GUIDE ===       the cards of the guest guide (password "paglia")
+#   ## English title | Italian title         starts a new card in the guide
+#   Label | Etichetta = value                 a label with its value
+#   Label | Etichetta = value EN | value IT   a value that changes with the language
+#   Label | Etichetta =                       nothing after "=" shows "to be added"
+#   - text EN | text IT                       a bullet point
+#   > text EN | text IT                       a highlighted note
+#   text EN | text IT                         a normal paragraph
+#   ## Title | Titolo [below]                 the card goes under the previous one
+#   ## Title | Titolo [wide]                  the card takes the whole width
+#   [kitchen plan]                            the numbered sketch of the kitchen:
+#                                             1-3 wall run (sink at 2), 4-6 island, 7 low cabinet in the niche,
+#                                             8 cabinet by the bathroom wall, 9 under the bathroom basin
+#                                             (then write e.g. "Pans and pots | Pentole e padelle = Cabinet 4 | Mobile 4")
+# Write English first, then "|", then Italian. With only one language, it's used for both.
+# Phone numbers (only digits, spaces and +) become tap-to-call links.
+# Lines starting with a single # are notes and are ignored.
+
+=== GOOD TO KNOW ===
+- Up to 2 guests. | Massimo 2 ospiti.
+- The bed is in the loft, reached by a spiral stair. | Il letto è nel soppalco, raggiungibile con una scala a chiocciola.
+- Minimum stay: 2 nights. | Soggiorno minimo: 2 notti.
+
+=== GUEST GUIDE ===
+
+## In an emergency | In caso di emergenza
+Single emergency number (police, ambulance, fire) | Numero unico di emergenza (polizia, ambulanza, vigili del fuoco) = 112
+Medical emergency | Emergenza sanitaria = 118
+Fire brigade | Vigili del fuoco = 115
+Your host | Il vostro host =
+Nearest pharmacy | Farmacia più vicina =
+Out-of-hours doctor (guardia medica) | Guardia medica = 0922 993087
+
+## Check-in and check-out | Check-in e check-out
+Check-in | Check-in = From 15:00 | Dalle 15:00
+Check-out | Check-out = By 10:30 | Entro le 10:30
+Keys | Chiavi =
+
+## Wi-Fi | Wi-Fi [below]
+Network name | Nome della rete =
+Password | Password =
+
+## House rules | Regole della casa
+- No smoking inside the house. | Vietato fumare all'interno della casa.
+- Please keep noise down after 23:00, out of respect for the neighbours. | Dopo le 23:00 vi chiediamo di non fare rumore, per rispetto dei vicini.
+- Up to 2 guests. | Massimo 2 ospiti.
+
+## If the power goes off | Se salta la corrente
+With too many appliances on at the same time the power can trip. Switch a few things off, then use the small key to open the box next to the front door, outside, and switch the power back on. | Con troppi apparecchi accesi insieme la corrente può saltare. Spegnete qualcosa, poi aprite con la chiavetta piccola lo sportello accanto alla porta d'ingresso, all'esterno, e riattivate la corrente.
+Where the small key is | Dove si trova la chiavetta =
+
+## Kitchen and cleaning | Cucina e pulizie [wide]
+> Please take care of the kitchen worktop: it stains easily. If anything is spilled, especially red wine, wipe it up straight away. | Vi chiediamo di fare attenzione al piano della cucina: si macchia facilmente. Se cade qualcosa, soprattutto vino rosso, pulite subito.
+[kitchen plan]
+Pans and pots | Pentole e padelle = Cabinet 5 | Mobile 5
+Plates, glasses and cutlery | Piatti, bicchieri e posate = Cabinet 4 | Mobile 4
+Cleaning products | Prodotti per la pulizia = Cabinet 1 | Mobile 1
+Broom, mop and bucket | Scopa, mocio e secchio = Cabinet 1,8 | Mobile 1,8
+Fresh water | Acqua fresca = Fridge 3 | Frigo 3
+Air dryer | Asciugacapelli = Cabinet 9 | Mobile 9
+
+## Rubbish and recycling | Rifiuti e raccolta differenziata
+Please sort your rubbish into the bins provided and put each bag outside on its collection day. | Vi chiediamo di dividere i rifiuti nei contenitori a disposizione e di lasciare ogni sacchetto fuori nel giorno di raccolta.
+Organic waste (umido) | Umido (organico) =
+Plastic and cans | Plastica e lattine =
+Paper and cardboard | Carta e cartone =
+Glass | Vetro =
+Mixed waste (indifferenziato) | Indifferenziato =
+
+## Eating and shopping nearby | Mangiare e fare la spesa
+Restaurants | Ristoranti =
+Bars and cafés | Bar =
+Bakeries | Forni =
+Fruit and vegetables | Frutta e verdura =

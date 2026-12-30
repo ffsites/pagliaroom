@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"></head><body>
 <title>Pagliaroom</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -575,6 +575,32 @@ h3.sub{font-weight:400;font-size:22px;margin:56px 0 16px}
 .cal ul.g-list li{margin:8px 0;font-size:15px;line-height:1.45}
 .g-note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--field);font-size:14px;line-height:1.5}
 .g-body{align-items:start}
+.g-col{display:grid;gap:24px;align-content:start;min-width:0}
+.g-body{grid-template-columns:minmax(0,1fr)}
+.g-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.g-row.w{grid-template-columns:minmax(0,1fr)}
+.g-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-items:start}
+.g-wide>h3{grid-column:1/-1}
+.g-plan{max-width:460px!important}
+.g-plan .stone{fill:var(--field);stroke:currentColor;stroke-width:1.5;opacity:.9}
+.g-plan .fx{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.6}
+.g-plan .dash{stroke-dasharray:4 3}
+.g-plan .w{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:square;opacity:.85}
+.g-plan .top{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.45}
+.g-plan .sink,.g-plan .hob{fill:none;stroke:currentColor;stroke-width:1.4}
+.g-plan .hob{fill:rgba(0,0,0,.06)}
+.g-plan .ring,.g-plan .tap{fill:none;stroke:currentColor;stroke-width:1}
+.g-plan .stool{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.g-plan .l{fill:var(--muted);font:500 11px/1 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase}
+.g-plan .l.s{font-size:9.5px}
+@media (max-width:760px){.g-row,.g-wide{grid-template-columns:minmax(0,1fr)}}
+.g-skf{margin:0 0 12px}
+.g-sk{display:block;width:100%;max-width:280px;margin:0 auto;height:auto;color:var(--ink)}
+.g-sk .c{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.7}
+.g-sk .top{stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.g-sk .n{fill:var(--ink)}
+.g-sk .t{fill:var(--bg);font:600 12px/1 inherit;font-family:inherit}
+.g-skf figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px}
 @media (max-width:760px){.g-body{grid-template-columns:1fr}}
 /* Pagliaroom logo: the PNG is used as a mask so it takes the text colour */
 :root{--plogo:url("assets/photos/pagliaroom-logo.png")}
@@ -661,11 +687,7 @@ footer.foot .plogo{width:22px;height:22px;flex:none}
       <div class="col">
       <aside class="cal">
         <h3 data-i18n="gtk">Good to know</h3>
-        <ul>
-          <li data-i18n="g1">Up to 2 guests.</li>
-          <li data-i18n="g2">The bed is in the loft, reached by a spiral stair.</li>
-        <li data-i18n="g3">Minimum stay: 2 nights.</li>
-          
+        <ul id="gtk-l">
           <li id="loc-li" hidden></li>
         </ul>
         <a class="btn ghost g-btn" href="#guide" data-i18n="guideBtn">Open the guest guide</a>
@@ -735,7 +757,7 @@ footer.foot .plogo{width:22px;height:22px;flex:none}
   <div class="sheets" id="sheets"></div>
   <div class="credits">
     <p><span data-i18n="cr1">Project and renovation with the guidance and support of</span> <a href="https://www.architettodanieletraina.it/" target="_blank" rel="noopener">Studio Architetto Daniele Traina ↗</a></p>
-    <p><span data-i18n="cr2">Kitchen ideation and interior design support by</span> <a href="https://www.boja.studio/" target="_blank" rel="noopener">Studio Boja. ↗</a></p>
+    <p><span data-i18n="cr2">Kitchen ideation by interior designer</span> <b>Kaja Mesaric</b></p>
   </div>
 </div></section>
 
@@ -861,7 +883,7 @@ const IT={navHouse:"La casa",navProject:"Il progetto",navYours:"La tua Pagliaroo
  leadP:"Pensata come un open space accogliente e funzionale, la casa unisce semplicità rustica e tutti i comfort necessari. Una cucina completamente attrezzata per preparare piatti con ingredienti locali, un piccolo angolo living e un bagno privato con doccia walk-in. Il soppalco ospita un accogliente letto matrimoniale, mentre un piccolo spazio esterno invita a rallentare, godersi la luce naturale e l’atmosfera tranquilla del borgo.",l1:"Cucina completamente attrezzata per preparare piatti semplici con ingredienti locali",l2:"Piccolo angolo living con sedute e dettagli dal design essenziale",l3:"Bagno privato con finiture curate e doccia walk-in",l4:"Sul soppalco, un’accogliente zona notte con letto matrimoniale",l5:"Piccolo spazio esterno per rilassarsi e godersi il borgo e la luce naturale",amH:"Servizi",a1:"Wi-Fi",a2:"Cucina completamente attrezzata (piano cottura, frigorifero, forno, utensili)",a3:"Biancheria da letto e asciugamani",a8:"Bagnoschiuma e asciugacapelli",a4:"Aria condizionata/riscaldamento",a5:"Luce naturale dal lucernario e dalla tradizionale porta a due ante orizzontali",a6:"Parcheggio gratuito in strada",a7:"Prodotti locali di benvenuto (su richiesta)",igA:"Pagliaroom su Instagram",seeProj:"Vedi il progetto",
  f1:"ospiti, un letto matrimoniale",f2:"piano terra, più un soppalco",f3:"bagno con doccia",f4b:"Cucina",f4:"lavello, piano cottura e isola-tavolo",
  reqH:"Richiedi le tue date",reqP:"L'host conferma disponibilità e prezzo prima di qualsiasi prenotazione.",
- checkin:"Arrivo",soundOn:"Audio attivo",carA:"Foto di Pagliaroom",guideBtn:"Apri la guida per gli ospiti",avH:"Verifica disponibilità",avFree:"Disponibile",avBusy:"Occupato",avHint:"Tocca il giorno di arrivo, poi quello di partenza.",avPickOut:"Ora tocca il giorno di partenza (minimo 2 notti).",avBlocked:"Alcune di quelle notti sono già prenotate. Scegli altre date.",avClear:"Cancella date",guideL:"Guida per gli ospiti",guideH:"Guida per gli ospiti",guideP:"Informazioni pratiche per il soggiorno: numeri utili, Wi-Fi, dove trovare le cose e come fare la raccolta differenziata.",guidePw:"Password",guideOpen:"Apri la guida",guideErr:"Password errata. Riprova.",guideNote:"La password vi viene data dal vostro host per il soggiorno.",guideLock:"Chiudi la guida",guideTodo:"da completare",g3:"Soggiorno minimo: 2 notti.",e5:"Il soggiorno minimo è di 2 notti.",dkH:"Altri scorci",ydH:"Dal cantiere",dkHint:"Trascina la foto di lato, o toccala.",h3D:"Esplora la casa in 3D",gbOpen:"Libro degli ospiti",gbRead:"Leggi il libro",gbTitle:"Libro degli ospiti",gbSub:"I messaggi lasciati da chi ha soggiornato a Pagliaroom.",gbEmpty:"Ancora nessun messaggio. Hai soggiornato da noi? Scrivi tu la prima pagina.",gbLoading:"Apro il libro…",gbLeave:"Lascia un messaggio",gbName:"Il tuo nome",gbFrom:"Da dove vieni (facoltativo)",gbStay:"Quando hai soggiornato (facoltativo)",gbRate:"Valutazione (facoltativa)",gbMsg:"Il tuo messaggio",gbMsgPh:"Cosa ti è piaciuto? Qualche consiglio per i prossimi ospiti?",gbConsent:"Accetto che il mio nome, la mia provenienza e il mio messaggio siano pubblicati su questo sito.",gbSend:"Firma il libro",gbErr:"Inserisci il tuo nome e un messaggio, e spunta la casella.",gbModNote:"Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbMailNote:"L’invio apre la tua app di posta con il messaggio indirizzato a noi. Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbAdminNote:"Gestisci tu questo libro: ciò che aggiungi qui viene pubblicato subito.",gbThanks:"Grazie! Il tuo messaggio apparirà dopo che l’avremo letto.",gbThanksMail:"Grazie! Se la tua app di posta non si è aperta, scrivi a {c}.",gbPublished:"Pubblicato nel libro.",gbPending:"In attesa della tua approvazione ({n})",gbApprove:"Pubblica",gbDelete:"Elimina",gbRemove:"Togli dal libro",gbDelQ:"Eliminare definitivamente questo messaggio?",gbFail:"Spiacenti, non è stato salvato. Riprova o scrivi a {c}.",gbStarA:"{n} su 5",gbSubj:"Messaggio per il libro degli ospiti da {n}",gbClose:"Chiudi il libro degli ospiti",gbStay2:"Soggiorno",gbRating:"Valutazione",prevPh:"Foto precedente",nextPh:"Foto successiva",pausePh:"Metti in pausa",playPh:"Avvia la presentazione",entrance:"Ingresso",skylight:"Lucernario",roof:"Sul tetto",ySubj:"La tua Pagliaroom: una piccola casa in Sicilia",
+ checkin:"Arrivo",soundOn:"Audio attivo",carA:"Foto di Pagliaroom",skA:"Schizzo dei mobili della cucina, numerati",skCap:"Il piano terra visto dall’alto. I numeri indicano i mobili.",skSink:"lavello",skHob:"piano cottura",skIsland:"Isola",skNiche:"Nicchia",skBath:"Bagno",guideBtn:"Apri la guida per gli ospiti",avH:"Verifica disponibilità",avFree:"Disponibile",avBusy:"Occupato",avHint:"Tocca il giorno di arrivo, poi quello di partenza.",avPickOut:"Ora tocca il giorno di partenza (minimo 2 notti).",avBlocked:"Alcune di quelle notti sono già prenotate. Scegli altre date.",avClear:"Cancella date",guideL:"Guida per gli ospiti",guideH:"Guida per gli ospiti",guideP:"Informazioni pratiche per il soggiorno: numeri utili, Wi-Fi, dove trovare le cose e come fare la raccolta differenziata.",guidePw:"Password",guideOpen:"Apri la guida",guideErr:"Password errata. Riprova.",guideNote:"La password vi viene data dal vostro host per il soggiorno.",guideLock:"Chiudi la guida",guideTodo:"da completare",g3:"Soggiorno minimo: 2 notti.",e5:"Il soggiorno minimo è di 2 notti.",dkH:"Altri scorci",ydH:"Dal cantiere",dkHint:"Trascina la foto di lato, o toccala.",h3D:"Esplora la casa in 3D",gbOpen:"Libro degli ospiti",gbRead:"Leggi il libro",gbTitle:"Libro degli ospiti",gbSub:"I messaggi lasciati da chi ha soggiornato a Pagliaroom.",gbEmpty:"Ancora nessun messaggio. Hai soggiornato da noi? Scrivi tu la prima pagina.",gbLoading:"Apro il libro…",gbLeave:"Lascia un messaggio",gbName:"Il tuo nome",gbFrom:"Da dove vieni (facoltativo)",gbStay:"Quando hai soggiornato (facoltativo)",gbRate:"Valutazione (facoltativa)",gbMsg:"Il tuo messaggio",gbMsgPh:"Cosa ti è piaciuto? Qualche consiglio per i prossimi ospiti?",gbConsent:"Accetto che il mio nome, la mia provenienza e il mio messaggio siano pubblicati su questo sito.",gbSend:"Firma il libro",gbErr:"Inserisci il tuo nome e un messaggio, e spunta la casella.",gbModNote:"Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbMailNote:"L’invio apre la tua app di posta con il messaggio indirizzato a noi. Leggiamo ogni messaggio prima di pubblicarlo nel libro.",gbAdminNote:"Gestisci tu questo libro: ciò che aggiungi qui viene pubblicato subito.",gbThanks:"Grazie! Il tuo messaggio apparirà dopo che l’avremo letto.",gbThanksMail:"Grazie! Se la tua app di posta non si è aperta, scrivi a {c}.",gbPublished:"Pubblicato nel libro.",gbPending:"In attesa della tua approvazione ({n})",gbApprove:"Pubblica",gbDelete:"Elimina",gbRemove:"Togli dal libro",gbDelQ:"Eliminare definitivamente questo messaggio?",gbFail:"Spiacenti, non è stato salvato. Riprova o scrivi a {c}.",gbStarA:"{n} su 5",gbSubj:"Messaggio per il libro degli ospiti da {n}",gbClose:"Chiudi il libro degli ospiti",gbStay2:"Soggiorno",gbRating:"Valutazione",prevPh:"Foto precedente",nextPh:"Foto successiva",pausePh:"Metti in pausa",playPh:"Avvia la presentazione",entrance:"Ingresso",skylight:"Lucernario",roof:"Sul tetto",ySubj:"La tua Pagliaroom: una piccola casa in Sicilia",
  cr1:"Progetto e ristrutturazione con la guida e il supporto dello",cr2:"Ideazione della cucina della interior designer",
  yH:"La tua Pagliaroom",yP:"Sogni una piccola casa tutta tua in Sicilia? Ci siamo passati: trovare un vecchio edificio in pietra, farlo rilevare, progettare e ristrutturare. Possiamo guidarti in ogni passo, oppure gestire il progetto per te.",
  o1h:"Guida",o1p:"Per chi vuole fare da sé, con qualcuno al proprio fianco. Condividiamo ciò che abbiamo imparato: da dove iniziare, quali domande fare, a chi rivolgersi e a cosa fare attenzione lungo il percorso.",
@@ -886,7 +908,7 @@ const IT={navHouse:"La casa",navProject:"Il progetto",navYours:"La tua Pagliaroo
  tour:"Tour",stopTour:"Ferma il tour",playTour:"Rivedi il tour",outside:"Esterno",inside:"Interno",err3d:"Il modello 3D non si avvia in questo browser. Usa i pulsanti delle stanze qui sotto per vedere le foto."};
 const EN={hint:"Drag to turn · scroll to zoom",seeInside:"See inside",streetView:"← Street view",photoN:"Open photo {i} of {n}",photo:"photo",openFull:"Open {t} full screen",
  show:"Show {n}",inArea:"in this area",east:"east",fromP:"from Pagliaroom",pick:"Tap a place on the map, or pick one:",allPlaces:"← All places",gmaps:"Photos and directions on Google Maps ↗",
- night:"night",nights:"nights",soundOn:"Sound on",carA:"Photos of Pagliaroom",guideBtn:"Open the guest guide",avH:"Check availability",avFree:"Available",avBusy:"Booked",avHint:"Tap your arrival day, then your departure day.",avPickOut:"Now tap your departure day (at least 2 nights).",avBlocked:"Some of those nights are already booked. Please choose other dates.",avClear:"Clear dates",guideL:"Guest guide",guideH:"Guest guide",guideP:"Practical information for your stay: useful numbers, Wi-Fi, where to find things and how to sort the rubbish.",guidePw:"Password",guideOpen:"Open the guide",guideErr:"Wrong password. Please try again.",guideNote:"Your host gives you the password for your stay.",guideLock:"Lock the guide",guideTodo:"to be added",g3:"Minimum stay: 2 nights.",e5:"The minimum stay is 2 nights.",dkH:"More views",ydH:"From the works",dkHint:"Drag the photo sideways, or tap it.",h3D:"Explore the house in 3D",gbOpen:"Guestbook",gbRead:"Read the book",gbTitle:"Guestbook",gbSub:"Notes left by the people who stayed at Pagliaroom.",gbEmpty:"No messages yet. Stayed with us? Be the first to write in the book.",gbLoading:"Opening the book…",gbLeave:"Leave a message",gbName:"Your name",gbFrom:"Where you’re from (optional)",gbStay:"When you stayed (optional)",gbRate:"Rating (optional)",gbMsg:"Your message",gbMsgPh:"What did you enjoy? Any tips for the next guests?",gbConsent:"I agree that my name, where I’m from and my message are shown on this site.",gbSend:"Sign the book",gbErr:"Please add your name and a message, and tick the box.",gbModNote:"We read every message before it appears in the book.",gbMailNote:"Sending opens your email app with the message addressed to us. We read every message before it appears in the book.",gbAdminNote:"You manage this book: what you add here is published straight away.",gbThanks:"Thank you! Your message will appear once we’ve read it.",gbThanksMail:"Thank you! If your email app didn’t open, write to {c}.",gbPublished:"Published in the book.",gbPending:"Waiting for your approval ({n})",gbApprove:"Publish",gbDelete:"Delete",gbRemove:"Remove from the book",gbDelQ:"Delete this message for good?",gbFail:"Sorry, that didn’t save. Try again, or write to {c}.",gbStarA:"{n} out of 5",gbSubj:"Guestbook message from {n}",gbClose:"Close the guestbook",gbStay2:"Stayed",gbRating:"Rating",prevPh:"Previous photo",nextPh:"Next photo",pausePh:"Pause slideshow",playPh:"Play slideshow",entrance:"Entrance",skylight:"Skylight",roof:"On the roof",ySubj:"Your Pagliaroom: a little house in Sicily",startTour:"Take the tour",igA:"Pagliaroom on Instagram",seeProj:"See the project",sendMail:"Send by email",mailAlt:"If your email app doesn’t open, copy the request and send it to {c}.",nextPhoto:"Photo {i} of {n}. Show the next photo",soundOff:"Sound off",playRec:"Play the record",stopRec:"Stop the record",addDate:"Add date",prevM:"Previous month",nextM:"Next month",selDates:"Select your dates",priceConf:"Price on confirmation",perNight:"/ night",
+ night:"night",nights:"nights",soundOn:"Sound on",carA:"Photos of Pagliaroom",skA:"Sketch of the kitchen cabinets, numbered",skCap:"The ground floor seen from above. The numbers mark the cabinets.",skSink:"sink",skHob:"hob",skIsland:"Island",skNiche:"Niche",skBath:"Bathroom",guideBtn:"Open the guest guide",avH:"Check availability",avFree:"Available",avBusy:"Booked",avHint:"Tap your arrival day, then your departure day.",avPickOut:"Now tap your departure day (at least 2 nights).",avBlocked:"Some of those nights are already booked. Please choose other dates.",avClear:"Clear dates",guideL:"Guest guide",guideH:"Guest guide",guideP:"Practical information for your stay: useful numbers, Wi-Fi, where to find things and how to sort the rubbish.",guidePw:"Password",guideOpen:"Open the guide",guideErr:"Wrong password. Please try again.",guideNote:"Your host gives you the password for your stay.",guideLock:"Lock the guide",guideTodo:"to be added",g3:"Minimum stay: 2 nights.",e5:"The minimum stay is 2 nights.",dkH:"More views",ydH:"From the works",dkHint:"Drag the photo sideways, or tap it.",h3D:"Explore the house in 3D",gbOpen:"Guestbook",gbRead:"Read the book",gbTitle:"Guestbook",gbSub:"Notes left by the people who stayed at Pagliaroom.",gbEmpty:"No messages yet. Stayed with us? Be the first to write in the book.",gbLoading:"Opening the book…",gbLeave:"Leave a message",gbName:"Your name",gbFrom:"Where you’re from (optional)",gbStay:"When you stayed (optional)",gbRate:"Rating (optional)",gbMsg:"Your message",gbMsgPh:"What did you enjoy? Any tips for the next guests?",gbConsent:"I agree that my name, where I’m from and my message are shown on this site.",gbSend:"Sign the book",gbErr:"Please add your name and a message, and tick the box.",gbModNote:"We read every message before it appears in the book.",gbMailNote:"Sending opens your email app with the message addressed to us. We read every message before it appears in the book.",gbAdminNote:"You manage this book: what you add here is published straight away.",gbThanks:"Thank you! Your message will appear once we’ve read it.",gbThanksMail:"Thank you! If your email app didn’t open, write to {c}.",gbPublished:"Published in the book.",gbPending:"Waiting for your approval ({n})",gbApprove:"Publish",gbDelete:"Delete",gbRemove:"Remove from the book",gbDelQ:"Delete this message for good?",gbFail:"Sorry, that didn’t save. Try again, or write to {c}.",gbStarA:"{n} out of 5",gbSubj:"Guestbook message from {n}",gbClose:"Close the guestbook",gbStay2:"Stayed",gbRating:"Rating",prevPh:"Previous photo",nextPh:"Next photo",pausePh:"Pause slideshow",playPh:"Play slideshow",entrance:"Entrance",skylight:"Skylight",roof:"On the roof",ySubj:"Your Pagliaroom: a little house in Sicily",startTour:"Take the tour",igA:"Pagliaroom on Instagram",seeProj:"See the project",sendMail:"Send by email",mailAlt:"If your email app doesn’t open, copy the request and send it to {c}.",nextPhoto:"Photo {i} of {n}. Show the next photo",soundOff:"Sound off",playRec:"Play the record",stopRec:"Stop the record",addDate:"Add date",prevM:"Previous month",nextM:"Next month",selDates:"Select your dates",priceConf:"Price on confirmation",perNight:"/ night",
  e1:"Choose a check-in and a check-out date.",e2:"Check-out must be after check-in.",e3:"Add your name.",e4:"Add an email or phone number so the host can reply.",
  rq:"Booking request",rqDates:"Dates",to:"to",rqGuests:"Guests",rqName:"Name",rqContact:"Contact",rqMsg:"Message",
  ready:"Your request is ready. Copy it and send it to the host. Nothing is booked until the host confirms.",readyTo:"Your request is ready. Send it by email to {c}. Nothing is booked until the host confirms.",
@@ -1738,67 +1760,90 @@ $("tour").onclick=()=>{tour.on?endTour(false):startTour();};
   if(i){const k=(tour.i-1+Math.min(1,(performance.now()-tour.t0)/tour.ms))/TOUR.length;i.style.width=(k*100).toFixed(1)+"%";}})();
 let touched=false;
 ["pointerdown","wheel","touchstart"].forEach(ev=>$("stage").addEventListener(ev,()=>{touched=true;if(tour.on)endTour(true);},{passive:true}));
-/* ---- Guest guide: practical information for guests, behind the password "paglia" ----
-   Edit GUIDE to fill in the details. A value of null shows "to be added". Numbers starting with + or a digit become tap-to-call links.
-   Note: this is a light lock for casual visitors; the text below can still be read in the page source. */
+/* ---- Good to know + Guest guide: both come from assets/guide.txt, which the host edits on GitHub.
+   The guide opens with the password "paglia" (a light lock: the file itself can be opened by anyone).
+   GUIDE_FALLBACK is used only if the file can't be loaded. */
 const GUIDE_HASH="b22b69796ceb5161e0f9871f26eab3eb4779b24cd872057c2787e956b9e05c26";
-const GUIDE=[
-  {h:{en:"In an emergency",it:"In caso di emergenza"},items:[
-    {k:{en:"Single emergency number (police, ambulance, fire)",it:"Numero unico di emergenza (polizia, ambulanza, vigili del fuoco)"},v:"112",call:true},
-    {k:{en:"Medical emergency",it:"Emergenza sanitaria"},v:"118",call:true},
-    {k:{en:"Fire brigade",it:"Vigili del fuoco"},v:"115",call:true},
-    {k:{en:"Your host",it:"Il vostro host"},v:null,call:true},
-    {k:{en:"Nearest pharmacy",it:"Farmacia più vicina"},v:null},
-    {k:{en:"Out-of-hours doctor (guardia medica)",it:"Guardia medica"},v:"0922 993087",call:true}]},
-  {h:{en:"Check-in and check-out",it:"Check-in e check-out"},items:[
-    {k:{en:"Check-in",it:"Check-in"},v:{en:"From 15:00",it:"Dalle 15:00"}},
-    {k:{en:"Check-out",it:"Check-out"},v:{en:"By 10:30",it:"Entro le 10:30"}},
-    {k:{en:"Keys",it:"Chiavi"},v:null}]},
-  {h:{en:"House rules",it:"Regole della casa"},list:[
-    {en:"No smoking inside the house.",it:"Vietato fumare all'interno della casa."},
-    {en:"Please keep noise down after 23:00, out of respect for the neighbours.",it:"Dopo le 23:00 vi chiediamo di non fare rumore, per rispetto dei vicini."},
-    {en:"Up to 2 guests.",it:"Massimo 2 ospiti."}]},
-  {h:{en:"If the power goes off",it:"Se salta la corrente"},p:{en:"With too many appliances on at the same time the power can trip. Switch a few things off, then use the small key to open the box next to the front door, outside, and switch the power back on.",it:"Con troppi apparecchi accesi insieme la corrente può saltare. Spegnete qualcosa, poi aprite con la chiavetta piccola lo sportello accanto alla porta d'ingresso, all'esterno, e riattivate la corrente."},items:[
-    {k:{en:"Where the small key is",it:"Dove si trova la chiavetta"},v:null}]},
-  {h:{en:"Wi-Fi",it:"Wi-Fi"},items:[
-    {k:{en:"Network name",it:"Nome della rete"},v:null},
-    {k:{en:"Password",it:"Password"},v:null}]},
-  {h:{en:"Kitchen and cleaning",it:"Cucina e pulizie"},note:{en:"Please take care of the kitchen worktop: it stains easily. If anything is spilled, especially red wine, wipe it up straight away.",it:"Vi chiediamo di fare attenzione al piano della cucina: si macchia facilmente. Se cade qualcosa, soprattutto vino rosso, pulite subito."},items:[
-    {k:{en:"Pans and pots",it:"Pentole e padelle"},v:null},
-    {k:{en:"Plates, glasses and cutlery",it:"Piatti, bicchieri e posate"},v:null},
-    {k:{en:"Cleaning products",it:"Prodotti per la pulizia"},v:null},
-    {k:{en:"Broom, mop and bucket",it:"Scopa, mocio e secchio"},v:null},
-    {k:{en:"Spare towels and bed linen",it:"Asciugamani e lenzuola di ricambio"},v:null}]},
-  {h:{en:"Rubbish and recycling",it:"Rifiuti e raccolta differenziata"},p:{en:"Please sort your rubbish into the bins provided and put each bag outside on its collection day.",it:"Vi chiediamo di dividere i rifiuti nei contenitori a disposizione e di lasciare ogni sacchetto fuori nel giorno di raccolta."},items:[
-    {k:{en:"Organic waste (umido)",it:"Umido (organico)"},v:null},
-    {k:{en:"Plastic and cans",it:"Plastica e lattine"},v:null},
-    {k:{en:"Paper and cardboard",it:"Carta e cartone"},v:null},
-    {k:{en:"Glass",it:"Vetro"},v:null},
-    {k:{en:"Mixed waste (indifferenziato)",it:"Indifferenziato"},v:null}]},
-  {h:{en:"Eating and shopping nearby",it:"Mangiare e fare la spesa"},items:[
-    {k:{en:"Restaurants",it:"Ristoranti"},v:null},
-    {k:{en:"Bars and cafés",it:"Bar"},v:null},
-    {k:{en:"Bakeries",it:"Forni"},v:null},
-    {k:{en:"Fruit and vegetables",it:"Frutta e verdura"},v:null}]}];
+const GUIDE_FALLBACK="# PAGLIAROOM - GOOD TO KNOW AND GUEST GUIDE\n#\n# Edit this file on GitHub (pencil icon), then click \"Commit changes\".\n# The website updates within a few minutes.\n#\n# IMPORTANT: anyone who knows this file's address can open it, even though the\n# guide needs a password on the website. Don't write secrets here (for example\n# a Wi-Fi password or a key-box code): give those to guests directly.\n#\n# HOW TO WRITE IT\n#   === GOOD TO KNOW ===      the list in the \"Good to know\" box (booking section)\n#   === GUEST GUIDE ===       the cards of the guest guide (password \"paglia\")\n#   ## English title | Italian title         starts a new card in the guide\n#   Label | Etichetta = value                 a label with its value\n#   Label | Etichetta = value EN | value IT   a value that changes with the language\n#   Label | Etichetta =                       nothing after \"=\" shows \"to be added\"\n#   - text EN | text IT                       a bullet point\n#   > text EN | text IT                       a highlighted note\n#   text EN | text IT                         a normal paragraph\n#   ## Title | Titolo [below]                 the card goes under the previous one\n#   ## Title | Titolo [wide]                  the card takes the whole width\n#   [kitchen plan]                            the numbered sketch: 1-3 wall run, 4-6 island, 7 niche, 8 by the bathroom wall, 9 under the basin\n# Write English first, then \"|\", then Italian. With only one language, it's used for both.\n# Phone numbers (only digits, spaces and +) become tap-to-call links.\n# Lines starting with a single # are notes and are ignored.\n\n=== GOOD TO KNOW ===\n- Up to 2 guests. | Massimo 2 ospiti.\n- The bed is in the loft, reached by a spiral stair. | Il letto è nel soppalco, raggiungibile con una scala a chiocciola.\n- Minimum stay: 2 nights. | Soggiorno minimo: 2 notti.\n\n=== GUEST GUIDE ===\n\n## In an emergency | In caso di emergenza\nSingle emergency number (police, ambulance, fire) | Numero unico di emergenza (polizia, ambulanza, vigili del fuoco) = 112\nMedical emergency | Emergenza sanitaria = 118\nFire brigade | Vigili del fuoco = 115\nYour host | Il vostro host =\nNearest pharmacy | Farmacia più vicina =\nOut-of-hours doctor (guardia medica) | Guardia medica = 0922 993087\n\n## Check-in and check-out | Check-in e check-out\nCheck-in | Check-in = From 15:00 | Dalle 15:00\nCheck-out | Check-out = By 10:30 | Entro le 10:30\nKeys | Chiavi =\n\n## Wi-Fi | Wi-Fi [below]\nNetwork name | Nome della rete =\nPassword | Password =\n\n## House rules | Regole della casa\n- No smoking inside the house. | Vietato fumare all'interno della casa.\n- Please keep noise down after 23:00, out of respect for the neighbours. | Dopo le 23:00 vi chiediamo di non fare rumore, per rispetto dei vicini.\n- Up to 2 guests. | Massimo 2 ospiti.\n\n## If the power goes off | Se salta la corrente\nWith too many appliances on at the same time the power can trip. Switch a few things off, then use the small key to open the box next to the front door, outside, and switch the power back on. | Con troppi apparecchi accesi insieme la corrente può saltare. Spegnete qualcosa, poi aprite con la chiavetta piccola lo sportello accanto alla porta d'ingresso, all'esterno, e riattivate la corrente.\nWhere the small key is | Dove si trova la chiavetta =\n\n## Kitchen and cleaning | Cucina e pulizie [wide]\n> Please take care of the kitchen worktop: it stains easily. If anything is spilled, especially red wine, wipe it up straight away. | Vi chiediamo di fare attenzione al piano della cucina: si macchia facilmente. Se cade qualcosa, soprattutto vino rosso, pulite subito.\n[kitchen plan]\nPans and pots | Pentole e padelle =\nPlates, glasses and cutlery | Piatti, bicchieri e posate =\nCleaning products | Prodotti per la pulizia =\nBroom, mop and bucket | Scopa, mocio e secchio =\nSpare towels and bed linen | Asciugamani e lenzuola di ricambio =\n\n## Rubbish and recycling | Rifiuti e raccolta differenziata\nPlease sort your rubbish into the bins provided and put each bag outside on its collection day. | Vi chiediamo di dividere i rifiuti nei contenitori a disposizione e di lasciare ogni sacchetto fuori nel giorno di raccolta.\nOrganic waste (umido) | Umido (organico) =\nPlastic and cans | Plastica e lattine =\nPaper and cardboard | Carta e cartone =\nGlass | Vetro =\nMixed waste (indifferenziato) | Indifferenziato =\n\n## Eating and shopping nearby | Mangiare e fare la spesa\nRestaurants | Ristoranti =\nBars and cafés | Bar =\nBakeries | Forni =\nFruit and vegetables | Frutta e verdura =\n";
+function parseGuide(txt){const out={gtk:[],cards:[]};let mode=null,card=null;
+  const bi=s=>{const p=s.split("|"),en=p[0].trim(),it=(p.length>1?p.slice(1).join("|"):p[0]).trim();return {en,it:it||en};};
+  String(txt||"").split(/\r?\n/).forEach(raw=>{const line=raw.trim();if(!line||(line[0]==="#"&&line[1]!=="#"))return;
+    const sec=line.match(/^=+\s*(.+?)\s*=+$/);if(sec){mode=/good|sapere/i.test(sec[1])?"gtk":"guide";card=null;return;}
+    if(mode==="gtk"){out.gtk.push(bi(line.replace(/^[-*\u2022]\s*/,"")));return;}
+    if(mode!=="guide")return;
+    if(line.startsWith("##")){let h=line.replace(/^#+\s*/,"");const fl=(h.match(/\[(below|wide|sotto|largo)\]/gi)||[]).join(" ").toLowerCase();h=h.replace(/\[(below|wide|sotto|largo)\]/gi,"").trim();
+      card={h:bi(h),rows:[],below:/below|sotto/.test(fl),wide:/wide|largo/.test(fl)};out.cards.push(card);return;}
+    if(!card){card={h:{en:"",it:""},rows:[]};out.cards.push(card);}
+    if(/^[-*\u2022]\s+/.test(line)){card.rows.push({t:"li",x:bi(line.replace(/^[-*\u2022]\s+/,""))});return;}
+    if(/^\[\s*(?:kitchen|cucina)/i.test(line)){card.rows.push({t:"plan"});return;}
+    {const m=line.match(/^\[\s*(?:cabinets|mobili)\s*:?\s*(\d+)\D+(\d+)/i);if(m){card.rows.push({t:"sk",a:Math.min(8,+m[1]),b:Math.min(8,+m[2])});return;}}
+    if(line[0]===">"){card.rows.push({t:"note",x:bi(line.slice(1).trim())});return;}
+    const eq=line.indexOf("=");if(eq>0){const v=line.slice(eq+1).trim();card.rows.push({t:"kv",k:bi(line.slice(0,eq)),v:v?bi(v):null});return;}
+    card.rows.push({t:"p",x:bi(line)});});
+  return out;}
+let GUIDE=parseGuide(GUIDE_FALLBACK);
 (function(){const lock=$("g-lock"),body=$("g-body");if(!lock||!body)return;
   let open=false;try{open=sessionStorage.getItem("pagliaroom-guide")==="1";}catch(e){}
-  const L=o=>o==null?null:typeof o==="string"?o:(o[LANG]||o.en);
+  const L=o=>o==null?null:(o[LANG]||o.en);
+  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
   async function sha(t){if(!(window.crypto&&crypto.subtle))return null;const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
-  function render(){lock.hidden=open;body.hidden=!open;$("g-out").hidden=!open;if(!open)return;body.replaceChildren();
-    GUIDE.forEach(sec=>{const c=document.createElement("section");c.className="cal g-card";const h=document.createElement("h3");h.textContent=L(sec.h);c.appendChild(h);
-      if(sec.p){const p=document.createElement("p");p.className="g-p";p.textContent=L(sec.p);c.appendChild(p);}
-      if(sec.note){const p=document.createElement("p");p.className="g-note";p.textContent=L(sec.note);c.appendChild(p);}
-      if(sec.list){const ul=document.createElement("ul");ul.className="g-list";sec.list.forEach(x=>{const li=document.createElement("li");li.textContent=L(x);ul.appendChild(li);});c.appendChild(ul);}
-      if(!sec.items||!sec.items.length){body.appendChild(c);return;}
-      const dl=document.createElement("dl");sec.items.forEach(it=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=L(it.k);const v=L(it.v);
+  /* ground floor seen from above, drawn from the 3D model (metres), numbered as the host's plan:
+     1-3 wall run with the sink, 4-6 island, 7 low cabinet in the stone niche, 8 cabinet by the bathroom wall, 9 under the basin */
+  function plan(){const NS="http://www.w3.org/2000/svg",S=80,X0=-0.2,Z0=-0.62,W=5.12,DP=5.10,svg=document.createElementNS(NS,"svg");
+    const X=x=>((x-X0)*S).toFixed(1),Z=z=>((z-Z0)*S).toFixed(1),D=v=>(v*S).toFixed(1);
+    svg.setAttribute("viewBox",`0 0 ${((W+0.2-X0)*S).toFixed(0)} ${((DP+0.2-Z0)*S).toFixed(0)}`);svg.setAttribute("class","g-sk g-plan");svg.setAttribute("role","img");svg.setAttribute("aria-label",tt("skA"));
+    const el=(t,at,txt)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};
+    const R=(x0,z0,x1,z1,cls,rx)=>el("rect",{x:X(x0),y:Z(z0),width:D(x1-x0),height:D(z1-z0),rx:rx==null?3:rx,class:cls});
+    const num=(n,x,z)=>{el("circle",{cx:X(x),cy:Z(z),r:11,class:"n"});el("text",{x:X(x),y:(+Z(z)+4.3).toFixed(1),"text-anchor":"middle",class:"t"},n);};
+    const lab=(t,x,z,a,s)=>el("text",{x:X(x),y:Z(z),"text-anchor":a||"middle",class:"l"+(s?" s":"")},t);
+    // stone back wall with the niche, then the other walls
+    el("path",{d:`M${X(-0.12)} ${Z(-0.14)}H${X(0.80)}V${Z(-0.50)}H${X(2.10)}V${Z(-0.14)}H${X(W+0.12)}V${Z(0)}H${X(2.10)}V${Z(-0.37)}H${X(0.80)}V${Z(0)}H${X(-0.12)}Z`,class:"stone"});
+    el("path",{d:`M${X(W)} ${Z(0)}V${Z(DP)}H${X(0)}V${Z(0)}`,class:"w"});
+    // bathroom: walls with the door, basin cabinet, toilet, shower
+    el("path",{d:`M${X(0)} ${Z(2.57)}H${X(1.33)}V${Z(3.42)}M${X(1.33)} ${Z(4.30)}V${Z(DP)}`,class:"w"});
+    R(0,3.55,0.42,4.05,"c");el("ellipse",{cx:X(0.2),cy:Z(3.80),rx:D(0.12),ry:D(0.17),class:"fx"});
+    el("ellipse",{cx:X(0.59),cy:Z(4.72),rx:D(0.17),ry:D(0.23),class:"fx"});R(0.36,4.94,0.82,5.10,"fx",2);
+    lab(tt("skBath"),0.66,3.05,"middle",true);
+    // wall run: worktop with the sink and tap
+    R(4.48,0,W,2.30,"top",2);R(4.58,1.30,4.96,1.80,"sink",6);el("circle",{cx:X(5.03),cy:Z(1.55),r:3,class:"tap"});
+    num(1,4.80,0.80);num(2,4.80,1.55);num(3,4.80,2.03);lab(tt("skSink"),4.40,1.59,"end",true);
+    // island: stools on one side, cabinets and hob on the other
+    R(2.40,0.58,3.82,1.92,"top",3);R(3.00,0.64,3.78,1.86,"c dash",2);
+    R(3.15,0.95,3.62,1.55,"hob",3);[[3.27,1.10],[3.50,1.10],[3.27,1.40],[3.50,1.40]].forEach(([x,z])=>el("circle",{cx:X(x),cy:Z(z),r:D(0.065),class:"ring"}));
+    [[2.66,0.95],[2.66,1.55]].forEach(([x,z])=>el("circle",{cx:X(x),cy:Z(z),r:D(0.17),class:"stool"}));
+    num(4,3.70,0.82);num(5,3.70,1.25);num(6,3.70,1.70);lab(tt("skIsland"),3.11,2.17);lab(tt("skHob"),3.30,1.71,"middle",true);
+    // low cabinet in the niche, the cabinet by the bathroom wall
+    R(0.85,-0.33,2.05,-0.03,"c",2);el("line",{x1:X(1.45),y1:Z(-0.33),x2:X(1.45),y2:Z(-0.03),class:"c"});num(7,1.45,-0.18);lab(tt("skNiche"),1.45,0.30);
+    R(1.42,4.37,1.80,5.03,"c",2);num(8,1.61,4.70);
+    num(9,0.21,3.40);
+    const f=mk("figure","g-skf");f.appendChild(svg);f.appendChild(mk("figcaption",null,tt("skCap")));return f;}
+  function gtk(){const ul=$("gtk-l");if(!ul)return;ul.querySelectorAll("li[data-g]").forEach(li=>li.remove());const loc=$("loc-li");
+    GUIDE.gtk.forEach(x=>{const li=mk("li",null,L(x));li.dataset.g="1";ul.insertBefore(li,loc);});}
+  function card(cd){const c=mk("section","cal g-card");if(L(cd.h))c.appendChild(mk("h3",null,L(cd.h)));
+    const hasPlan=cd.rows.some(r=>r.t==="plan"),left=hasPlan&&cd.wide?mk("div","g-wl"):c,right=hasPlan&&cd.wide?mk("div","g-wr"):c;
+    if(left!==c){c.classList.add("g-wide");c.append(left,right);}
+    let dl=null,ul=null;
+    cd.rows.forEach(r=>{if(r.t!=="kv")dl=null;if(r.t!=="li")ul=null;
+      if(r.t==="p")left.appendChild(mk("p","g-p",L(r.x)));
+      else if(r.t==="note")left.appendChild(mk("p","g-note",L(r.x)));
+      else if(r.t==="plan")right.appendChild(plan());
+      else if(r.t==="li"){if(!ul){ul=mk("ul","g-list");left.appendChild(ul);}ul.appendChild(mk("li",null,L(r.x)));}
+      else{if(!dl){dl=mk("dl");left.appendChild(dl);}const dd=mk("dd"),v=L(r.v);dl.append(mk("dt",null,L(r.k)),dd);
         if(v==null){dd.className="todo";dd.textContent=tt("guideTodo");}
-        else if(it.call&&/^\+?[\d\s]+$/.test(v)){const a=document.createElement("a");a.href="tel:"+v.replace(/\s/g,"");a.textContent=v;dd.appendChild(a);}
-        else dd.textContent=v;dl.append(dt,dd);});
-      c.appendChild(dl);body.appendChild(c);});}
+        else if(/^\+?[\d\s]{3,}$/.test(v)){const a=mk("a",null,v);a.href="tel:"+v.replace(/\s/g,"");dd.appendChild(a);}
+        else dd.textContent=v;}});
+    return c;}
+  /* layout: cards go two per row; [below] stacks a card under the previous one, [wide] takes the whole row */
+  function render(){gtk();lock.hidden=open;body.hidden=!open;$("g-out").hidden=!open;if(!open)return;body.replaceChildren();
+    const slots=[];GUIDE.cards.forEach(cd=>{const last=slots[slots.length-1];if(cd.below&&last&&!last.wide)last.cards.push(cd);else slots.push({wide:!!cd.wide,cards:[cd]});});
+    let row=null;slots.forEach(s=>{const col=mk("div","g-col");s.cards.forEach(cd=>col.appendChild(card(cd)));
+      if(s.wide){const r=mk("div","g-row w");r.appendChild(col);body.appendChild(r);row=null;return;}
+      if(!row||row.children.length>=2){row=mk("div","g-row");body.appendChild(row);}row.appendChild(col);});}
   $("g-form").addEventListener("submit",async e=>{e.preventDefault();const err=$("g-err"),pw=$("g-pw").value.trim().toLowerCase();err.hidden=true;
     const h=await sha(pw);if(h===GUIDE_HASH||(h===null&&pw==="paglia")){open=true;try{sessionStorage.setItem("pagliaroom-guide","1");}catch(x){}$("g-pw").value="";render();$("guide").scrollIntoView({block:"start"});}
     else{err.textContent=tt("guideErr");err.hidden=false;$("g-pw").select();}});
   $("g-out").onclick=()=>{open=false;try{sessionStorage.removeItem("pagliaroom-guide");}catch(x){}render();};
+  fetch("assets/guide.txt",{cache:"no-store"}).then(r=>{const ct=r.headers.get("content-type")||"";if(!r.ok||/html/i.test(ct))throw 0;return r.text();}).then(t=>{const g=parseGuide(t);if(g.gtk.length||g.cards.length){GUIDE=g;render();}}).catch(()=>{});
   window.guideLang=render;render();})();
 /* ---- language switch ---- */
 function applyLang(l){LANG=l;try{localStorage.setItem("pagliaroom-lang",l);}catch(e){}
